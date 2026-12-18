@@ -2,7 +2,7 @@
 
 A Clash of Clans progress dashboard for Kungen_Emil (#LVVG028Q). It shows how maxed each upgrade track is, ranks every unfinished upgrade, forecasts time to max, and tracks progress over time.
 
-A GitHub Action pulls the player from the official Clash of Clans API twice a day, rebuilds the files in `data/`, and commits them. GitHub Pages serves `index.html`.
+A GitHub Action pulls the player from the official Clash of Clans API every 30 minutes. When something changed it rebuilds the files in `data/` and commits them; otherwise it does nothing, apart from one snapshot every 12 hours. GitHub Pages serves `index.html`.
 
 ## How it fits together
 
@@ -10,7 +10,7 @@ A GitHub Action pulls the player from the official Clash of Clans API twice a da
 | --- | --- |
 | `index.html` | The whole page. The scoring algorithm is the `dash.calc('scored', ...)` block near the bottom. |
 | `scripts/build_coc.py` | Turns one API response into `data/*.json` and appends a snapshot to `data/history.json`. |
-| `.github/workflows/update.yml` | Runs the fetch and build at 08:07 and 18:07 UTC and on demand. |
+| `.github/workflows/update.yml` | Runs the fetch and build every 30 minutes and on demand. |
 | `data/` | The current data and the snapshot history. Written by the Action. |
 
 ## Setup
@@ -22,7 +22,7 @@ A GitHub Action pulls the player from the official Clash of Clans API twice a da
 
 ## Changing things
 
-- **Schedule:** edit the `cron` line in `update.yml`. It is in UTC, so Rome is one hour ahead in winter and two in summer.
+- **Schedule:** edit the `cron` line in `update.yml` (UTC). GitHub's minimum is every 5 minutes.
 - **Player:** add an Actions variable `PLAYER_TAG` (Settings → Secrets and variables → Actions → Variables).
 - **Priorities:** the core spell, troop, pet and siege lists and the weights are at the top of the `scored` calc in `index.html`.
 - **New units:** if Supercell adds a pet, siege machine or super troop, add its name to the sets at the top of `build_coc.py`, or it will be counted as a regular troop.

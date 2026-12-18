@@ -62,6 +62,24 @@ p["league"] = (raw.get("leagueTier") or {}).get("name", "")
 p["builderLeague"] = (raw.get("builderBaseLeague") or {}).get("name", "")
 p["fetchedAt"] = now
 
+def load_rows(name):
+    path = os.path.join(out, name + ".json")
+    return json.load(open(path))["rows"] if os.path.exists(path) else None
+
+
+# Skip writing when nothing changed, so a run every 30 minutes doesn't flood the repo with commits.
+# A snapshot is still saved at least every 12 hours to keep the forecast's time base.
+old_profile = load_rows("profile")
+strip = lambda rows: [{k: v for k, v in r.items() if k != "fetchedAt"} for r in rows or []]
+unchanged = (load_rows("units") == units and load_rows("achievements") == ach
+             and strip(old_profile) == strip([p]))
+if unchanged and old:
+    last = datetime.datetime.fromisoformat(old[-1]["at"].replace("Z", "+00:00"))
+    hours = (datetime.datetime.now(datetime.timezone.utc) - last).total_seconds() / 3600
+    if hours < 12:
+        print(f"No change since last snapshot ({hours:.1f} h ago); nothing written")
+        sys.exit(0)
+
 snap = {"at": now, "warStars": raw.get("warStars"), "trophies": raw.get("trophies"), "expLevel": raw.get("expLevel")}
 for c in ["hero", "troop", "spell", "pet", "siege", "equipment"]:
     us = [u for u in units if u["category"] == c]

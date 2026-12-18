@@ -2,9 +2,9 @@ name: Update Clash of Clans data
 
 on:
   schedule:
-    # GitHub cron is in UTC. 08:07 and 18:07 UTC = 09:07 and 19:07 in Rome in winter
-    # (one hour later in summer). GitHub can start scheduled runs a bit late.
-    - cron: "7 8,18 * * *"
+    # Every 30 minutes (at :07 and :37, off the busy top of the hour).
+    # GitHub can start scheduled runs a few minutes late under load.
+    - cron: "7,37 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -42,5 +42,6 @@ jobs:
           git config user.name "coc-dashboard-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git commit -m "Update CoC data $(date -u +'%Y-%m-%d %H:%M UTC')" || echo "No changes"
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update CoC data $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push
