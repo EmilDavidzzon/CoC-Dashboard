@@ -193,6 +193,14 @@
    "target": 2000
   },
   {
+   "name": "Keep Your Account Safe!",
+   "info": "Protect your Village by connecting to a social network",
+   "village": "home",
+   "stars": 0,
+   "value": 0,
+   "target": 1
+  },
+  {
    "name": "Master Engineering",
    "info": "Upgrade Builder Hall to level 8",
    "village": "builderBase",
@@ -263,6 +271,14 @@
    "stars": 2,
    "value": 189,
    "target": 250
+  },
+  {
+   "name": "Keep Your Account Safe!",
+   "info": "Connect your account to Supercell ID for safe keeping.",
+   "village": "home",
+   "stars": 0,
+   "value": 0,
+   "target": 1
   },
   {
    "name": "Well Seasoned",
