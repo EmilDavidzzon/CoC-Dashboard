@@ -88,7 +88,10 @@ for u in units:
     lines.append(f"{WHERE[u['category']]} | {u['name']} | {u['level']}/{cap} | next: {cost}" + (" | " + ", ".join(tags) if tags else ""))
 
 recent = [e for e in events if e["at"] >= (now - datetime.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")]
-recent_txt = "\n".join(f"{e['at'][:16]} {e['name']} -> level {e['level']}" for e in recent[-25:]) or "none in the last 7 days"
+tracked_since = history[0]["at"][:10] if history else now.strftime("%Y-%m-%d")
+tracked_days = (now - datetime.datetime.fromisoformat((history[0]["at"] if history else now.strftime("%Y-%m-%dT%H:%M:%SZ")).replace("Z", "+00:00"))).days
+recent_txt = "\n".join(f"{e['at'][:16]} {e['name']} -> level {e['level']}" for e in recent[-25:]) or (
+    "none yet" + (f" (tracking only started {tracked_since}, so this says nothing about earlier activity; don't comment on it)" if tracked_days < 7 else " in the last 7 days"))
 pace = ""
 if len(history) > 1:
     a, b = history[0], history[-1]
