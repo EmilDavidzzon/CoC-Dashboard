@@ -123,7 +123,7 @@ if dry:
 
 req = urllib.request.Request(
     "https://api.anthropic.com/v1/messages",
-    data=json.dumps({"model": MODEL, "max_tokens": 700, "messages": [{"role": "user", "content": prompt}]}).encode(),
+    data=json.dumps({"model": MODEL, "max_tokens": 4000, "messages": [{"role": "user", "content": prompt}]}).encode(),
     headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json"})
 try:
     with urllib.request.urlopen(req, timeout=90) as r:
@@ -132,6 +132,10 @@ except urllib.error.HTTPError as e:
     print("Coach: API error", e.code, e.read().decode()[:500])
     sys.exit(0)
 text = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text").strip()
+print("Coach: stop_reason", resp.get("stop_reason"), "blocks", [b.get("type") for b in resp.get("content", [])], "usage", resp.get("usage"))
+if not text:
+    print("Coach: empty reply, keeping the previous note")
+    sys.exit(0)
 if text.startswith("```"):
     text = text.strip("`").split("\n", 1)[-1].rsplit("```", 1)[0]
 try:
