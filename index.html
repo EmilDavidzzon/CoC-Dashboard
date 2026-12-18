@@ -88,6 +88,16 @@ body { margin:0; color:var(--color-fg); font-family:var(--font-anthropic-sans); 
 .coc-empty { color:var(--color-fg-muted); font-size:var(--cds-font-size-caption); }
 .coc-def { border-left:3px solid var(--violet); }
 .coc-armybox { margin-bottom:var(--cds-gap-md); }
+.coc-coach { position:relative; border-radius:var(--cds-radius); padding:var(--cds-pad-lg) var(--cds-pad-xl); background:linear-gradient(135deg, rgba(123,92,255,.16), rgba(242,181,58,.08)); border:1px solid rgba(123,92,255,.35); }
+.coc-coach-head { display:flex; gap:10px; align-items:center; }
+.coc-coach-badge { background:var(--violet); color:#fff; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 9px; border-radius:999px; }
+.coc-coach-headline { font-size:var(--cds-font-size-heading); font-weight:600; margin:10px 0 4px; }
+.coc-coach-note { color:var(--color-fg-muted); margin:0 0 12px; max-width:80ch; }
+.coc-coach-focus { display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); }
+.coc-coach-focus div { background:var(--color-panel); border:1px solid var(--color-border-line); border-radius:10px; padding:10px 12px; }
+.coc-coach-focus small { display:block; color:var(--color-fg-muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+.coc-coach-focus b { display:block; margin:2px 0; }
+.coc-coach-focus span { color:var(--color-fg-muted); font-size:var(--cds-font-size-caption); }
 .coc-armies { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 8px; }
 .coc-army { border:1px solid var(--color-border-line); background:transparent; color:var(--color-fg); border-radius:999px; padding:6px 12px; font:inherit; font-size:var(--cds-font-size-caption); cursor:pointer; }
 .coc-army[aria-pressed="true"] { background:linear-gradient(90deg, var(--violet), #9a7bff); border-color:transparent; color:#fff; font-weight:600; }
@@ -131,6 +141,13 @@ body { margin:0; color:var(--color-fg); font-family:var(--font-anthropic-sans); 
     <span class="coc-chip">Capital gold <b data-draw="cap" data-source="profile" data-field="clanCapitalContributions" data-row="0">—</b></span>
   </div>
 </header>
+
+<section id="coach" class="coc-coach" hidden data-draw="coach-box">
+  <div class="coc-coach-head"><span class="coc-coach-badge">Coach</span><span class="coc-empty" data-draw="coach-when">—</span></div>
+  <p class="coc-coach-headline" data-draw="coach-headline">—</p>
+  <p class="coc-coach-note" data-draw="coach-note">—</p>
+  <div class="coc-coach-focus" data-draw="coach-focus"></div>
+</section>
 
 <section id="overview">
   <h2 class="coc-h">How maxed is the account</h2>
@@ -340,9 +357,9 @@ window.dash = (() => {
     draw: (name, fn) => { if (fn) draws[name] = fn; else run(name); },
     _load: async () => {
       try {
-        await Promise.all(['units', 'profile', 'achievements', 'history', 'events', 'gamedata'].map(async (n) => {
+        await Promise.all(['units', 'profile', 'achievements', 'history', 'events', 'gamedata', 'coach'].map(async (n) => {
           const r = await fetch('data/' + n + '.json?v=' + Date.now());
-          if (!r.ok) { if (n === 'events') { src[n] = []; return; } throw new Error(n + ': HTTP ' + r.status); }
+          if (!r.ok) { if (n === 'events') { src[n] = []; return; } if (n === 'coach') { src[n] = null; return; } throw new Error(n + ': HTTP ' + r.status); }
           const j = await r.json();
           src[n] = j.rows !== undefined ? j.rows : j;
         }));
@@ -1031,6 +1048,27 @@ dash.draw('timeline', (ul) => {
     const s = document.createElement('span'); const b = document.createElement('b'); b.textContent = e.name;
     s.append(b, e.unlocked ? ' unlocked at level ' + e.level : ' reached level ' + e.level, ' · ' + (label[e.category] || e.category) + (e.level >= e.maxLevel ? ' · maxed' : ''));
     li.append(t, s); ul.append(li);
+  }
+});
+}
+</script>
+
+<script>
+{
+// AI coach note, written by Claude in the GitHub Action (data/coach.json).
+const coach = () => { const d = dash.data('coach'); return d.status === 'ok' && d.data && (d.data.headline || d.data.note) ? d.data : null; };
+dash.draw('coach-box', (el) => { el.hidden = !coach(); });
+dash.draw('coach-when', (el) => { const c = coach(); el.textContent = c ? 'Written by Claude ' + d3.timeFormat('%-d %b %H:%M')(new Date(c.at)) : '—'; });
+dash.draw('coach-headline', (el) => { const c = coach(); el.textContent = c ? c.headline || '' : '—'; });
+dash.draw('coach-note', (el) => { const c = coach(); el.textContent = c ? c.note || '' : '—'; });
+dash.draw('coach-focus', (el) => {
+  el.replaceChildren(); const c = coach(); if (!c || !Array.isArray(c.focus)) return;
+  for (const f of c.focus.slice(0, 4)) {
+    const d = document.createElement('div');
+    const s = document.createElement('small'); s.textContent = f.where || '';
+    const b = document.createElement('b'); b.textContent = f.item || '';
+    const w = document.createElement('span'); w.textContent = f.why || '';
+    d.append(s, b, w); el.append(d);
   }
 });
 }

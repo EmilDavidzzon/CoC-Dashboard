@@ -42,6 +42,13 @@ jobs:
           npm install --silent --no-audit --no-fund --prefix /tmp/gd clash-of-clans-data clashofclans.js
           python3 scripts/build_gamedata.py /tmp/gd/node_modules data/gamedata.json
 
+      - name: AI coach note (Claude, uses the API credits)
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COACH_MODEL: ${{ vars.COACH_MODEL || 'claude-sonnet-5-5' }}
+        run: python3 scripts/coach.py data ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+
       - name: Commit if anything changed
         run: |
           rm -f raw.json
