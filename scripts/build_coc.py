@@ -87,8 +87,22 @@ for c in ["hero", "troop", "spell", "pet", "siege", "equipment"]:
     snap[c + "Max"] = sum(u["maxLevel"] for u in us)
 history = (old + [snap])[-1000:]
 
+# Level-up timeline: every level gained since the previous run becomes one event.
+old_units = {u["key"]: u for u in (load_rows("units") or [])}
+events = load_rows("events") or []
+for u in units:
+    before = old_units.get(u["key"])
+    if before and u["level"] > before["level"]:
+        for lvl in range(before["level"] + 1, u["level"] + 1):
+            events.append({"at": now, "key": u["key"], "name": u["name"], "category": u["category"], "level": lvl,
+                           "maxLevel": u["maxLevel"]})
+    elif before is None and old_units:
+        events.append({"at": now, "key": u["key"], "name": u["name"], "category": u["category"], "level": u["level"],
+                       "maxLevel": u["maxLevel"], "unlocked": True})
+events = events[-3000:]
+
 os.makedirs(out, exist_ok=True)
-for name, rows in [("units", units), ("profile", [p]), ("achievements", ach), ("history", history)]:
+for name, rows in [("units", units), ("profile", [p]), ("achievements", ach), ("history", history), ("events", events)]:
     with open(os.path.join(out, name + ".json"), "w") as f:
         json.dump({"rows": rows}, f, indent=1)
 print(f"{len(units)} units, {len(history)} snapshots")

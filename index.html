@@ -87,6 +87,21 @@ body { margin:0; color:var(--color-fg); font-family:var(--font-anthropic-sans); 
 .coc-select { min-width:180px; }
 .coc-empty { color:var(--color-fg-muted); font-size:var(--cds-font-size-caption); }
 .coc-def { border-left:3px solid var(--violet); }
+.coc-armybox { margin-bottom:var(--cds-gap-md); }
+.coc-armies { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 8px; }
+.coc-army { border:1px solid var(--color-border-line); background:transparent; color:var(--color-fg); border-radius:999px; padding:6px 12px; font:inherit; font-size:var(--cds-font-size-caption); cursor:pointer; }
+.coc-army[aria-pressed="true"] { background:linear-gradient(90deg, var(--violet), #9a7bff); border-color:transparent; color:#fff; font-weight:600; }
+.coc-army:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.coc-rushed { border-color:var(--color-warn); color:var(--color-warn); }
+.coc-big { font-family:var(--font-anthropic-serif); font-size:28px; font-variant-numeric:tabular-nums; }
+.coc-pill-ok { color:var(--color-ok); } .coc-pill-bad { color:var(--color-bad); } .coc-pill-warn { color:var(--color-warn); }
+.coc-textarea { width:100%; min-height:90px; box-sizing:border-box; background:var(--color-bg); color:var(--color-fg); border:1px solid var(--color-border-line); border-radius:8px; padding:10px; font:12px/1.4 ui-monospace, Menlo, monospace; resize:vertical; }
+.coc-btn { border:1px solid var(--color-border-line); background:var(--color-panel); color:var(--color-fg); border-radius:8px; padding:7px 14px; font:inherit; cursor:pointer; }
+.coc-btn.primary { background:var(--gold); color:#2a1a00; border-color:transparent; font-weight:600; }
+.coc-tl { list-style:none; margin:0; padding:0; }
+.coc-tl li { display:flex; gap:12px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--color-border-line); }
+.coc-tl time { color:var(--color-fg-muted); font-size:var(--cds-font-size-caption); min-width:7.5em; font-variant-numeric:tabular-nums; }
+.coc-tl b { font-weight:600; }
 .coc details summary { cursor:pointer; font-weight:var(--cds-font-weight-medium); }
 .coc details p, .coc details li { color:var(--color-fg-muted); max-width:75ch; }
 @media (prefers-reduced-motion: no-preference) { .coc-kpi-bar i, .coc-bar i { transition:width var(--cds-dur-slow) var(--cds-ease-out); } }
@@ -131,6 +146,32 @@ body { margin:0; color:var(--color-fg); font-family:var(--font-anthropic-sans); 
   </div>
 </section>
 
+<section id="left">
+  <h2 class="coc-h">Rushed, and what's left at TH19</h2>
+  <p class="coc-lead">"Rushed" counts the levels you are missing below the TH18 max, the usual community line. The table then shows what it still takes to reach your TH19 cap, from the upgrade costs and times in the open game data.</p>
+  <div class="coc-two">
+    <div class="coc-card" id="rush-card" data-embeddable>
+      <div class="coc-kpi-label">Rush score (heroes, lab, pets)</div>
+      <div class="coc-kpi-val" data-draw="rush-all" data-source="rush" data-field="rushPct" data-where="track=all">—</div>
+      <div class="coc-kpi-note"><span data-draw="rush-items" data-source="rush" data-field="rushedItems" data-where="track=all">—</span> items below the TH18 max. 0% means nothing is rushed.</div>
+      <div class="coc-kpi-note" data-draw="rush-verdict">—</div>
+    </div>
+    <div class="coc-card" id="time-card">
+      <div class="coc-kpi-label">Time to max at TH19</div>
+      <div class="coc-kpi-note" style="margin-top:8px">Lab: <b class="coc-big" data-draw="d-lab" data-source="rush" data-field="days" data-where="track=lab">—</b> days of research</div>
+      <div class="coc-kpi-note">Heroes: <b class="coc-big" data-draw="d-hero2" data-source="rush" data-field="days" data-where="track=hero">—</b> builder-days</div>
+      <div class="coc-kpi-note">Pets: <b class="coc-big" data-draw="d-pet" data-source="rush" data-field="days" data-where="track=pet">—</b> days in the Pet House</div>
+      <div class="coc-kpi-note">Without potions, books or the Lab Assistant.</div>
+    </div>
+  </div>
+  <div class="coc-card coc-tablewrap" style="margin-top:var(--cds-gap-md)">
+    <table class="coc-table" data-source="rush" data-row-key="track">
+      <thead><tr><th data-field="label">Track</th><th class="num" data-field="rushPct">Rushed</th><th class="num" data-field="rushedItems">Items below TH18 max</th><th class="num" data-field="thPct">TH19 progress</th><th class="num" data-field="days">Time left</th><th>Still needed</th></tr></thead>
+      <tbody data-draw="rush-table"></tbody>
+    </table>
+  </div>
+</section>
+
 <section id="next-up">
   <h2 class="coc-h">Start these next</h2>
   <p class="coc-lead">The highest-scoring item for each upgrade building, using the mode picked in the priority list below.</p>
@@ -144,12 +185,21 @@ body { margin:0; color:var(--color-fg); font-family:var(--font-anthropic-sans); 
 
 <section id="priorities">
   <h2 class="coc-h">Upgrade priority list</h2>
-  <p class="coc-lead">Every unfinished upgrade, scored by how much it matters at TH19 and how far behind it is. Defense mode leans on heroes and their equipment, since they fight on your base too. Offense mode leans on the war army.</p>
+  <p class="coc-lead">Every unfinished upgrade up to your Town Hall cap. "Value per time" divides each item's importance by what its next level costs (lab, hero or pet time, or ore for equipment), so quick wins rise. "Importance" ignores cost. Items below the TH18 max count as rushed and get a boost.</p>
+  <div class="coc-card coc-armybox" id="army-picker">
+    <div class="coc-kpi-label">Your war armies</div>
+    <div class="coc-armies" data-draw="armies"></div>
+    <div class="coc-empty" data-draw="army-note">—</div>
+  </div>
   <div class="coc-toolbar">
     <div class="coc-seg" role="group" aria-label="Scoring mode">
-      <button type="button" data-mode="scoreBalanced" aria-pressed="true">Balanced</button>
-      <button type="button" data-mode="scoreDefense" aria-pressed="false">Defense</button>
-      <button type="button" data-mode="scoreOffense" aria-pressed="false">War offense</button>
+      <button type="button" data-mode="Balanced" aria-pressed="true">Balanced</button>
+      <button type="button" data-mode="Defense" aria-pressed="false">Defense</button>
+      <button type="button" data-mode="Offense" aria-pressed="false">War offense</button>
+    </div>
+    <div class="coc-seg" role="group" aria-label="Rank by">
+      <button type="button" data-rank="eff" aria-pressed="true">Value per time</button>
+      <button type="button" data-rank="imp" aria-pressed="false">Importance</button>
     </div>
     <div class="coc-seg" role="group" aria-label="How many rows">
       <button type="button" data-top="15" aria-pressed="true">Top 15</button>
@@ -158,7 +208,7 @@ body { margin:0; color:var(--color-fg); font-family:var(--font-anthropic-sans); 
   </div>
   <div class="coc-card coc-tablewrap" id="priority-table" data-embeddable>
     <table class="coc-table" data-source="scored" data-row-key="key">
-      <thead><tr><th>#</th><th data-field="name">Upgrade</th><th data-field="where">Where</th><th class="num" data-field="level">Now</th><th class="num" data-field="maxLevel">Max</th><th>Score</th><th data-field="reason">Why</th></tr></thead>
+      <thead><tr><th>#</th><th data-field="name">Upgrade</th><th data-field="where">Where</th><th class="num">Level</th><th data-field="nextCost">Next level costs</th><th class="num" data-field="nextTime">Takes</th><th>Score</th><th data-field="reason">Why</th></tr></thead>
       <tbody data-draw="prio"></tbody>
     </table>
   </div>
@@ -192,12 +242,43 @@ body { margin:0; color:var(--color-fg); font-family:var(--font-anthropic-sans); 
   </div>
 </section>
 
-<section id="defense">
-  <h2 class="coc-h">Defense readiness</h2>
-  <div class="coc-card coc-def">
-    <p style="margin-top:0">Your heroes defend your base, so their levels count for defense. Their combined level is <b data-draw="d-hero" data-source="catProgress" data-field="pct" data-where="category=hero">—</b> of max, and every Hero Hall upgrade raises it.</p>
-    <p class="coc-empty" style="margin-bottom:0">The Clash of Clans API does not return building or wall levels, so defenses such as Inferno Towers, Scattershots, Monoliths and walls are not scored here. A building planner would need the in-game Data Export (Settings, More Settings, Data Export, Copy) added to this repo.</p>
+<section id="planner">
+  <h2 class="coc-h">Building planner</h2>
+  <p class="coc-lead">The API has no building levels, so this part reads the game's own export. In Clash: Settings, More Settings, Data Export, Copy. Paste it below. It stays in this browser only and is never uploaded, so paste it again whenever you want fresh numbers. Your heroes defend too: their combined level is <b data-draw="d-hero" data-source="catProgress" data-field="pct" data-where="category=hero">—</b> of max.</p>
+  <div class="coc-card">
+    <textarea class="coc-textarea" id="exp-input" placeholder='Paste your village export here ({"tag":"#...","buildings":[...]})' aria-label="Village export JSON"></textarea>
+    <div class="coc-toolbar" style="margin:10px 0 0">
+      <button type="button" class="coc-btn primary" id="exp-load">Load export</button>
+      <button type="button" class="coc-btn" id="exp-clear">Forget it</button>
+      <span class="coc-empty" data-draw="exp-status">—</span>
+    </div>
   </div>
+  <div class="coc-grid" style="margin-top:var(--cds-gap-md)" data-draw="exp-summary"></div>
+  <div class="coc-card" style="margin-top:var(--cds-gap-md)" hidden data-draw="exp-th19"></div>
+  <div class="coc-toolbar" style="margin-top:var(--cds-gap-md)">
+    <select class="dash-select coc-select" id="exp-scope" aria-label="Which buildings">
+      <option value="defense">Defenses, traps and guardians</option>
+      <option value="key">Plus Lab, Hero Hall and other key buildings</option>
+      <option value="all">Everything except walls</option>
+    </select>
+    <span class="coc-empty">Ranked by value per builder-day, same idea as the list above.</span>
+  </div>
+  <div class="coc-card coc-tablewrap">
+    <table class="coc-table">
+      <thead><tr><th>#</th><th>Building</th><th class="num">Level</th><th class="num">How many</th><th>Next level costs</th><th class="num">Takes</th><th>Score</th></tr></thead>
+      <tbody data-draw="exp-def"></tbody>
+    </table>
+  </div>
+  <div class="coc-two" style="margin-top:var(--cds-gap-md)">
+    <div class="coc-card"><h3 class="coc-h" style="font-size:var(--cds-font-size-heading)">Running upgrades</h3><div data-draw="exp-active">—</div></div>
+    <div class="coc-card"><h3 class="coc-h" style="font-size:var(--cds-font-size-heading)">Walls</h3><div data-draw="exp-walls">—</div></div>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2 class="coc-h">Level-up timeline</h2>
+  <p class="coc-lead">Every level gained since tracking started, newest first, spotted by the 30-minute check.</p>
+  <div class="coc-card"><ul class="coc-tl" data-draw="timeline" data-source="events"></ul></div>
 </section>
 
 <section id="explorer">
@@ -235,11 +316,12 @@ body { margin:0; color:var(--color-fg); font-family:var(--font-anthropic-sans); 
 </section>
 
 <details id="method">
-  <summary>How the priority score works</summary>
-  <p>Each unfinished item gets a weight for how much it matters at TH19. Heroes weigh 10, worn equipment 8, core war spells 7 (Rage, Freeze, Invisibility, Recall, Overgrowth, Revive, Totem, Earthquake), core war troops 6 (Root Rider, Druid, Electro Titan, Thrower, Dragon, Electro Dragon, Dragon Rider, Hog Rider, Miner, Yeti, Furnace, Meteor Golem, Apprentice Warden, Headhunter), top pets 5, siege machines 3 to 4, and everything else 3. Unworn equipment weighs 3.</p>
-  <p>The score is weight times (0.4 plus the share of levels still missing), so items that matter and are far behind rise to the top. Defense mode multiplies heroes by 1.6, worn equipment by 1.2 and everything else by 0.5. War offense mode multiplies core troops, spells and siege machines by 1.3 and pets by 1.1. Scores are scaled so the top item is 100.</p>
-  <p>This follows the usual advice for high Town Halls: keep heroes upgrading nonstop, push the equipment you actually use, then the troops and spells of your main war army. Which troops count as core is a judgment call and the meta moves, so the lists are easy to edit at the top of the scoring script in index.html.</p>
-  <p>"Max" is the game's overall max level from the API. At TH19 that should match your cap, but some items may cap lower at your Town Hall.</p>
+  <summary>How the scores work</summary>
+  <p><b>Importance.</b> Each unfinished item gets a weight for how much it matters at TH19: heroes 10, worn equipment 8, then the war army. If you pick armies above, their troops, spells and siege machines weigh 8 to 9 and the rest of the lab 2. With no army picked, a default list is used: core spells 7 (Rage, Freeze, Invisibility, Recall, Overgrowth, Revive, Totem, Earthquake), core troops 6 (Root Rider, Druid, Electro Titan, Thrower, Dragon, Electro Dragon, Dragon Rider, Hog Rider, Miner, Yeti, Furnace, Meteor Golem, Apprentice Warden, Headhunter), top pets 5, siege machines 3 to 4, everything else 3. Unworn equipment weighs 1 and never counts as rushed, since it doesn't fight.</p>
+  <p>Importance is weight times (0.4 plus the share of levels still missing up to your Town Hall cap), times 1.3 if the item is below the TH18 max. Defense mode multiplies heroes by 1.6, worn equipment by 1.2 and everything else by 0.5. War offense mode multiplies core troops, spells and siege machines by 1.3 and pets by 1.1.</p>
+  <p><b>Value per time</b> divides importance by the square root of the next level's time in days (plus half a day). Equipment upgrades are instant, so for those it divides by an ore effort instead: shiny/1000 + glowy/100 + starry/20, never less than 1. That conversion is a rough guess at how scarce each ore is. The square root keeps cheap items from always winning. Scores are scaled so the top item is 100.</p>
+  <p><b>Buildings</b> use the same formula with their own weights (Inferno Tower 10, Eagle Artillery, Scattershot and Monolith 9, the newer defenses 8, Laboratory 10, Hero Hall 9, and so on) and builder time.</p>
+  <p><b>Data.</b> Unit costs, times and Town Hall caps come from the open-source clashofclans.js package. Buildings come from clash-of-clans-data. Both are refreshed on every update. The army list is a judgment call and the meta moves, so the presets live in <code>window.coc.ARMIES</code> in index.html and are easy to edit.</p>
 </details>
 
 </div>
@@ -258,55 +340,108 @@ window.dash = (() => {
     draw: (name, fn) => { if (fn) draws[name] = fn; else run(name); },
     _load: async () => {
       try {
-        await Promise.all(['units', 'profile', 'achievements', 'history'].map(async (n) => {
+        await Promise.all(['units', 'profile', 'achievements', 'history', 'events', 'gamedata'].map(async (n) => {
           const r = await fetch('data/' + n + '.json?v=' + Date.now());
-          if (!r.ok) throw new Error(n + ': HTTP ' + r.status);
-          src[n] = (await r.json()).rows;
+          if (!r.ok) { if (n === 'events') { src[n] = []; return; } throw new Error(n + ': HTTP ' + r.status); }
+          const j = await r.json();
+          src[n] = j.rows !== undefined ? j.rows : j;
         }));
         for (const [id, o] of calcs) src[id] = o.fn(...o.inputs.map(i => src[i]));
       } catch (e) { console.error(e); failed = true; }
       Object.keys(draws).forEach(run);
     },
-    _redraw: () => Object.keys(draws).forEach(run)
+    _redraw: () => Object.keys(draws).forEach(run),
+    _recalc: () => { if (failed) return; for (const [id, o] of calcs) { try { src[id] = o.fn(...o.inputs.map(i => src[i])); } catch (e) { console.error(id, e); } } Object.keys(draws).forEach(run); }
   };
 })();
 </script>
 <script>
 {
 // Scoring algorithm and summaries, worked out from the data files.
+// Edit the lists and weights here to change how upgrades are ranked.
 dash.calc('scored', {
-  inputs: ['units'],
+  inputs: ['units', 'gamedata', 'profile'],
   title: 'Upgrade priority scores',
-  description: 'Weight by importance at TH19 times how far each item is from max, in three modes.',
-  fn: (units) => {
-    const coreSpells = ['Rage Spell','Freeze Spell','Invisibility Spell','Recall Spell','Overgrowth Spell','Revive Spell','Totem Spell','Earthquake Spell'];
-    const coreTroops = ['Root Rider','Druid','Electro Titan','Thrower','Dragon','Electro Dragon','Dragon Rider','Hog Rider','Miner','Yeti','Furnace','Meteor Golem','Apprentice Warden','Headhunter'];
-    const topPets = ['Phoenix','Angry Jelly','Electro Owl','Sneezy','Spirit Fox','Frosty','Poison Lizard'];
-    const topSiege = ['Log Launcher','Flame Flinger','Siege Barracks','Battle Blimp','Stone Slammer'];
-    const where = {hero:'Hero Hall', equipment:'Blacksmith', pet:'Pet House', troop:'Laboratory', spell:'Laboratory', siege:'Laboratory'};
+  description: 'Importance at TH19 times how far behind, with a value-per-time version that divides by what the next level costs.',
+  fn: (units, gamedata, profile) => {
+    const C = window.coc, th = profile[0].townHallLevel, army = C.armyUnits();
+    const coreSpells = ['Rage Spell', 'Freeze Spell', 'Invisibility Spell', 'Recall Spell', 'Overgrowth Spell', 'Revive Spell', 'Totem Spell', 'Earthquake Spell'];
+    const coreTroops = ['Root Rider', 'Druid', 'Electro Titan', 'Thrower', 'Dragon', 'Electro Dragon', 'Dragon Rider', 'Hog Rider', 'Miner', 'Yeti', 'Furnace', 'Meteor Golem', 'Apprentice Warden', 'Headhunter'];
+    const topPets = ['Phoenix', 'Angry Jelly', 'Electro Owl', 'Sneezy', 'Spirit Fox', 'Frosty', 'Poison Lizard'];
+    const topSiege = ['Log Launcher', 'Flame Flinger', 'Siege Barracks', 'Battle Blimp', 'Stone Slammer', 'Battle Drill'];
+    const where = {hero: 'Hero Hall', equipment: 'Blacksmith', pet: 'Pet House', troop: 'Laboratory', spell: 'Laboratory', siege: 'Laboratory'};
     const rows = [];
     for (const u of units) {
       const c = u.category;
-      if (!where[c] || u.level >= u.maxLevel) continue;
+      if (!where[c]) continue;
+      const g = C.gdMatch(u, gamedata), cap = C.caps(g, th, u.maxLevel);
+      if (u.level >= cap.th) continue;
       let w = 3, why = '';
-      if (c === 'hero') { w = 10; why = 'Hero, fights on attack and defense'; }
-      else if (c === 'equipment') { w = u.equippedOn ? 8 : 3; why = u.equippedOn ? 'Worn by ' + u.equippedOn : 'Not worn right now'; }
+      const armyOn = army.size > 0 && (c === 'troop' || c === 'spell' || c === 'siege');
+      if (c === 'hero') { w = 10; why = 'Hero, attacks and defends'; }
+      else if (c === 'equipment') { w = u.equippedOn ? 8 : 1; why = u.equippedOn ? 'Worn by ' + u.equippedOn : 'Not worn right now'; }
+      else if (armyOn) { if (army.has(u.name)) { w = c === 'spell' ? 8 : 9; why = 'In your armies'; } else { w = 2; why = 'Not in your armies'; } }
       else if (c === 'spell') { w = coreSpells.includes(u.name) ? 7 : 4; why = w === 7 ? 'Core war spell' : 'Situational spell'; }
       else if (c === 'troop') { w = coreTroops.includes(u.name) ? 6 : 3; why = w === 6 ? 'Core TH19 war troop' : 'Niche troop'; }
       else if (c === 'pet') { w = topPets.includes(u.name) ? 5 : 3; why = w === 5 ? 'Top pet' : 'Lower-value pet'; }
       else if (c === 'siege') { w = topSiege.includes(u.name) ? 4 : 3; why = 'Siege machine'; }
-      const gap = (u.maxLevel - u.level) / u.maxLevel;
-      const base = w * (0.4 + gap);
-      const core = (c === 'troop' && w === 6) || (c === 'spell' && w === 7) || c === 'siege';
+      const gap = (cap.th - u.level) / cap.th;
+      // Unworn equipment can't be "rushed" in a way that hurts you, so it gets no rush boost.
+      const rushed = cap.prev > 0 && u.level < cap.prev && !(c === 'equipment' && !u.equippedOn);
+      const base = w * (0.4 + gap) * (rushed ? 1.3 : 1);
+      const core = (c === 'troop' || c === 'spell' || c === 'siege') && w >= 6 || c === 'siege';
       const def = base * (c === 'hero' ? 1.6 : (c === 'equipment' && u.equippedOn) ? 1.2 : 0.5);
       const off = base * (core ? 1.3 : c === 'pet' ? 1.1 : 1);
-      rows.push({key: u.key, name: u.name, category: c, where: where[c], level: u.level, maxLevel: u.maxLevel,
-        behind: u.maxLevel - u.level, reason: why + ', ' + (u.maxLevel - u.level) + ' levels behind',
-        rawBalanced: base, rawDefense: def, rawOffense: off});
+      // What the next level costs. Lab, Hero Hall and Pet House cost time; equipment costs ore.
+      const nx = C.next(g, u.level);
+      let effort = null, nextCost = '', nextTime = null;
+      if (nx && c === 'equipment' && Array.isArray(nx[1])) { effort = Math.max(1, nx[1][0] / 1000 + nx[1][1] / 100 + nx[1][2] / 20); nextCost = C.ore(nx[1]); }
+      else if (nx) { nextTime = nx[2]; effort = nextTime / 86400; nextCost = C.money(nx[1], g.resource); }
+      const div = Math.sqrt((effort == null ? 4 : effort) + 0.5);
+      rows.push({key: u.key, name: u.name, category: c, where: where[c], level: u.level, maxLevel: cap.th, capPrev: cap.prev,
+        rushed: rushed ? 'yes' : 'no', nextCost, nextTime, behind: cap.th - u.level,
+        reason: why + (rushed ? ', below TH18 max' : '') + ', ' + (cap.th - u.level) + ' to go',
+        r: {impBalanced: base, impDefense: def, impOffense: off, effBalanced: base / div, effDefense: def / div, effOffense: off / div}});
     }
-    const top = {B: Math.max(...rows.map(r => r.rawBalanced)), D: Math.max(...rows.map(r => r.rawDefense)), O: Math.max(...rows.map(r => r.rawOffense))};
-    return rows.map(r => ({key: r.key, name: r.name, category: r.category, where: r.where, level: r.level, maxLevel: r.maxLevel, behind: r.behind, reason: r.reason,
-      scoreBalanced: Math.round(r.rawBalanced / top.B * 100), scoreDefense: Math.round(r.rawDefense / top.D * 100), scoreOffense: Math.round(r.rawOffense / top.O * 100)}));
+    const keys = ['impBalanced', 'impDefense', 'impOffense', 'effBalanced', 'effDefense', 'effOffense'];
+    const top = Object.fromEntries(keys.map(k => [k, Math.max(...rows.map(r => r.r[k]))]));
+    return rows.map(({r, ...x}) => ({...x, ...Object.fromEntries(keys.map(k => [k, Math.round(r[k] / top[k] * 100)]))}));
+  }
+});
+
+dash.calc('rush', {
+  inputs: ['units', 'gamedata', 'profile'],
+  title: 'Rush score and what is left at your Town Hall',
+  description: 'Levels below the previous Town Hall max (rushed), and time and resources still needed to reach your Town Hall max.',
+  fn: (units, gamedata, profile) => {
+    const C = window.coc, th = profile[0].townHallLevel;
+    const tracks = [['hero', 'Heroes', ['hero']], ['lab', 'Laboratory', ['troop', 'spell', 'siege']], ['pet', 'Pets', ['pet']], ['equipment', 'Worn equipment', ['equipment']]];
+    const rows = tracks.map(([id, label, cats]) => {
+      const r = {track: id, label, prevMissing: 0, prevTotal: 0, rushedItems: 0, levels: 0, cap: 0, seconds: 0, elixir: 0, darkElixir: 0, gold: 0, shiny: 0, glowy: 0, starry: 0, unknown: 0};
+      for (const u of units) {
+        if (!cats.includes(u.category)) continue;
+        if (u.category === 'equipment' && !u.equippedOn) continue;
+        const g = C.gdMatch(u, gamedata), cap = C.caps(g, th, u.maxLevel);
+        r.levels += Math.min(u.level, cap.th); r.cap += cap.th;
+        if (cap.prev > 0) { r.prevTotal += cap.prev; r.prevMissing += Math.max(0, cap.prev - u.level); if (u.level < cap.prev) r.rushedItems++; }
+        if (!g) { if (u.level < cap.th) r.unknown++; continue; }
+        for (const l of g.levels) {
+          if (l[0] <= u.level || l[0] > cap.th) continue;
+          if (Array.isArray(l[1])) { r.shiny += l[1][0]; r.glowy += l[1][1]; r.starry += l[1][2]; continue; }
+          r.seconds += l[2] || 0;
+          if (g.resource === 'Elixir') r.elixir += l[1]; else if (g.resource === 'Dark Elixir') r.darkElixir += l[1]; else if (g.resource === 'Gold') r.gold += l[1];
+        }
+      }
+      r.rushPct = r.prevTotal ? Math.round(r.prevMissing / r.prevTotal * 1000) / 10 : 0;
+      r.thPct = r.cap ? Math.round(r.levels / r.cap * 1000) / 10 : 0;
+      r.days = Math.round(r.seconds / 86400);
+      return r;
+    });
+    const all = rows.filter(r => r.track !== 'equipment');
+    const pm = all.reduce((s, r) => s + r.prevMissing, 0), pt = all.reduce((s, r) => s + r.prevTotal, 0);
+    rows.push({track: 'all', label: 'Heroes, lab and pets', rushPct: pt ? Math.round(pm / pt * 1000) / 10 : 0,
+      rushedItems: all.reduce((s, r) => s + r.rushedItems, 0), thPct: null, days: null});
+    return rows;
   }
 });
 
@@ -365,12 +500,50 @@ dash.calc('achNear', {
 });
 
 window.coc = {
-  mode: 'scoreBalanced', top: 15,
+  mode: 'Balanced', rank: 'eff', top: 15,
+  field: () => window.coc.rank + window.coc.mode,
   fmt: d3.format(','),
+  short: (n) => n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n),
+  dur: (s) => { if (s == null) return '—'; const d = Math.floor(s / 86400), h = Math.round((s % 86400) / 3600); return d ? d + 'd' + (h ? ' ' + h + 'h' : '') : h ? h + 'h' : Math.max(1, Math.round(s / 60)) + 'm'; },
+  money: (n, res) => n ? window.coc.short(n) + ' ' + ({'Elixir': 'elixir', 'Dark Elixir': 'DE', 'Gold': 'gold'}[res] || res || '') : 'free',
+  ore: (o) => [o[0] && window.coc.short(o[0]) + ' shiny', o[1] && window.coc.short(o[1]) + ' glowy', o[2] && o[2] + ' starry'].filter(Boolean).join(' · ') || 'free',
   ok: (...ids) => ids.every(id => dash.data(id).status === 'ok'),
   loading: (...ids) => ids.some(id => dash.data(id).status === 'loading'),
   unskel: (el, ...ids) => { if (!window.coc.loading(...ids)) el.classList.remove('dash-skeleton'); },
-  grad: (p) => p >= 100 ? 'var(--gold)' : p >= 75 ? 'var(--color-ok)' : p >= 50 ? 'var(--violet)' : 'var(--color-warn)'
+  grad: (p) => p >= 100 ? 'var(--gold)' : p >= 75 ? 'var(--color-ok)' : p >= 50 ? 'var(--violet)' : 'var(--color-warn)',
+  // Find an API unit in the game data. Some names exist twice (event versions), so prefer the one whose
+  // top level matches the API's max level.
+  gdMatch: (u, gd) => {
+    const list = gd && gd.units && gd.units[u.name];
+    if (!list || !list.length) return null;
+    return list.find(e => e.levels.length && e.levels[e.levels.length - 1][0] === u.maxLevel)
+      || list.find(e => e.levels.some(l => (Array.isArray(l[1]) ? l[1][0] : l[1]) > 0)) || list[0];
+  },
+  // Highest level allowed at this Town Hall, and at the one before (the usual "rushed" line).
+  caps: (g, th, apiMax) => {
+    if (!g) return {th: apiMax, prev: 0};
+    const at = (t) => g.levels.filter(l => l[3] && l[3] <= t).reduce((m, l) => Math.max(m, l[0]), 0);
+    return {th: Math.min(apiMax, at(th) || apiMax), prev: Math.min(apiMax, at(th - 1))};
+  },
+  next: (g, level) => g ? g.levels.find(l => l[0] === level + 1) || null : null,
+  // Saved army choice (this browser only).
+  armies: (() => { try { return JSON.parse(localStorage.getItem('coc-armies') || '[]'); } catch (e) { return []; } })(),
+  ARMIES: {
+    'Root Rider smash': {troops: ['Root Rider', 'Druid', 'Valkyrie', 'Wall Breaker'], spells: ['Rage Spell', 'Overgrowth Spell', 'Totem Spell', 'Earthquake Spell', 'Freeze Spell'], siege: ['Battle Drill', 'Log Launcher']},
+    'Electro Titan / Druid': {troops: ['Electro Titan', 'Druid', 'Root Rider'], spells: ['Rage Spell', 'Overgrowth Spell', 'Recall Spell', 'Freeze Spell'], siege: ['Log Launcher', 'Siege Barracks']},
+    'Dragon / E-Drag air': {troops: ['Dragon', 'Electro Dragon', 'Balloon', 'Dragon Rider'], spells: ['Rage Spell', 'Freeze Spell', 'Lightning Spell', 'Invisibility Spell'], siege: ['Battle Blimp', 'Flame Flinger']},
+    'Dragon Rider': {troops: ['Dragon Rider', 'Balloon', 'Minion'], spells: ['Rage Spell', 'Freeze Spell', 'Recall Spell', 'Invisibility Spell'], siege: ['Battle Blimp']},
+    'LaLo (Lava + Balloon)': {troops: ['Lava Hound', 'Balloon', 'Minion'], spells: ['Rage Spell', 'Haste Spell', 'Freeze Spell', 'Invisibility Spell'], siege: ['Battle Blimp', 'Stone Slammer']},
+    'Hybrid (Hog + Miner)': {troops: ['Hog Rider', 'Miner', 'Healer'], spells: ['Rage Spell', 'Freeze Spell', 'Recall Spell', 'Overgrowth Spell'], siege: ['Log Launcher']},
+    'Yeti / P.E.K.K.A smash': {troops: ['Yeti', 'P.E.K.K.A', 'Bowler', 'Golem'], spells: ['Rage Spell', 'Freeze Spell', 'Jump Spell', 'Earthquake Spell'], siege: ['Siege Barracks', 'Wall Wrecker']},
+    'Furnace / Meteor Golem': {troops: ['Furnace', 'Meteor Golem', 'Thrower', 'Apprentice Warden'], spells: ['Rage Spell', 'Totem Spell', 'Overgrowth Spell', 'Revive Spell'], siege: ['Battle Drill']},
+    'Witch / Bowler': {troops: ['Witch', 'Bowler', 'Golem', 'Headhunter'], spells: ['Rage Spell', 'Bat Spell', 'Freeze Spell', 'Clone Spell'], siege: ['Siege Barracks']}
+  },
+  armyUnits: () => {
+    const C = window.coc, s = new Set();
+    for (const a of C.armies) { const x = C.ARMIES[a]; if (x) [...x.troops, ...x.spells, ...x.siege].forEach(n => s.add(n)); }
+    return s;
+  }
 };
 
 }
@@ -411,7 +584,7 @@ dash.draw('takeaway', (el) => {
   if (![o, cp, s].every(d => d.status === 'ok' && d.data && d.data.length)) { el.textContent = '—'; return; }
   const tracks = cp.data.filter(r => r.category !== 'builder');
   const worst = tracks.reduce((a, b) => a.pct < b.pct ? a : b);
-  const best = [...s.data].sort((a, b) => b.scoreBalanced - a.scoreBalanced)[0];
+  const f = C.field(); const best = [...s.data].sort((a, b) => b[f] - a[f])[0];
   const b = (t) => { const x = document.createElement('b'); x.textContent = t; return x; };
   el.replaceChildren('Home village is ', b(o.data[0].homePct + '% maxed'), '. The furthest-behind track is ', b(worst.label.toLowerCase() + ' at ' + worst.pct + '%'),
     ', and the single most valuable upgrade right now is ', b(best.name + ' ' + best.level + ' → ' + (best.level + 1)), ' in the ' + best.where + '.');
@@ -422,47 +595,67 @@ dash.draw('takeaway', (el) => {
 
 <script>
 {
-// Next-up cards and the priority table.
+// Next-up cards, the priority table and the army picker.
 const C = window.coc;
-const sorted = () => { const s = dash.data('scored'); return s.status === 'ok' && s.data ? [...s.data].sort((a, b) => b[C.mode] - a[C.mode] || b.behind - a.behind) : null; };
+const sorted = () => { const s = dash.data('scored'); const f = C.field(); return s.status === 'ok' && s.data ? [...s.data].sort((a, b) => b[f] - a[f] || b.behind - a.behind) : null; };
 const pick = (whereName) => { const r = sorted(); return r ? r.find(x => x.where === whereName) : null; };
+const costLine = (r) => r.nextCost ? r.nextCost + (r.nextTime ? ' · ' + C.dur(r.nextTime) : '') : 'cost not in data yet';
 for (const [id, w] of [['hero', 'Hero Hall'], ['lab', 'Laboratory'], ['smith', 'Blacksmith'], ['pet', 'Pet House']]) {
   dash.draw('n-' + id, (el) => { const r = pick(w); el.textContent = sorted() ? (r ? r.name : 'Everything maxed') : '—'; });
-  dash.draw('nl-' + id, (el) => { const r = pick(w); el.textContent = r ? 'Level ' + r.level + ' → ' + (r.level + 1) + ' of ' + r.maxLevel : (sorted() ? '' : '—'); });
-  dash.draw('nw-' + id, (el) => { const r = pick(w); el.textContent = r ? r.reason + ' · score ' + r[C.mode] : (sorted() ? '' : '—'); });
+  dash.draw('nl-' + id, (el) => { const r = pick(w); el.textContent = r ? 'Level ' + r.level + ' → ' + (r.level + 1) + ' of ' + r.maxLevel + ' · ' + costLine(r) : (sorted() ? '' : '—'); });
+  dash.draw('nw-' + id, (el) => { const r = pick(w); el.textContent = r ? r.reason + ' · score ' + r[C.field()] : (sorted() ? '' : '—'); });
 }
 
 dash.draw('prio', (tb) => {
   tb.replaceChildren();
   const s = dash.data('scored');
-  if (s.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.textContent = 'Could not load the upgrade data.'; return; }
+  if (s.status === 'error') { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.textContent = 'Could not load the upgrade data.'; return; }
   const rows = sorted(); if (!rows) return;
+  const f = C.field();
   rows.slice(0, C.top).forEach((r, i) => {
     const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.key);
     const rk = document.createElement('span'); rk.className = 'coc-rank' + (i < 3 ? ' top' : ''); rk.textContent = i + 1; tr.insertCell().append(rk);
     const n = tr.insertCell(); n.textContent = r.name; n.style.fontWeight = '500';
+    if (r.rushed === 'yes') { const t = document.createElement('span'); t.className = 'coc-tag coc-rushed'; t.textContent = 'rushed'; n.append(' ', t); }
     const wt = document.createElement('span'); wt.className = 'coc-tag'; wt.textContent = r.where; tr.insertCell().append(wt);
-    const a = tr.insertCell(); a.className = 'num'; a.textContent = r.level;
-    const m = tr.insertCell(); m.className = 'num'; m.textContent = r.maxLevel;
+    const a = tr.insertCell(); a.className = 'num'; a.textContent = r.level + ' / ' + r.maxLevel;
+    const nc = tr.insertCell(); nc.className = 'coc-why'; nc.textContent = r.nextCost || '—';
+    const nt = tr.insertCell(); nt.className = 'num'; nt.textContent = r.nextTime != null ? C.dur(r.nextTime) : (r.where === 'Blacksmith' ? 'instant' : '—');
     const sc = tr.insertCell(); const wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;align-items:center;gap:8px';
-    const bar = document.createElement('div'); bar.className = 'coc-bar'; bar.style.flex = '1'; const fill = document.createElement('i'); fill.style.width = r[C.mode] + '%'; fill.style.background = 'linear-gradient(90deg, var(--violet), var(--gold))'; bar.append(fill);
-    const num = document.createElement('span'); num.textContent = r[C.mode]; num.style.minWidth = '2.5em'; num.style.textAlign = 'right';
+    const bar = document.createElement('div'); bar.className = 'coc-bar'; bar.style.flex = '1'; const fill = document.createElement('i'); fill.style.width = r[f] + '%'; fill.style.background = 'linear-gradient(90deg, var(--violet), var(--gold))'; bar.append(fill);
+    const num = document.createElement('span'); num.textContent = r[f]; num.style.minWidth = '2.5em'; num.style.textAlign = 'right';
     wrap.append(bar, num); sc.append(wrap);
     const why = tr.insertCell(); why.className = 'coc-why'; why.textContent = r.reason;
   });
 });
 
-for (const btn of document.querySelectorAll('[data-mode]')) btn.addEventListener('click', () => {
-  C.mode = btn.dataset.mode;
-  for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', String(b === btn));
-  for (const n of ['prio', 'n-hero', 'nl-hero', 'nw-hero', 'n-lab', 'nl-lab', 'nw-lab', 'n-smith', 'nl-smith', 'nw-smith', 'n-pet', 'nl-pet', 'nw-pet']) dash.draw(n);
-});
-for (const btn of document.querySelectorAll('[data-top]')) btn.addEventListener('click', () => {
-  C.top = +btn.dataset.top;
-  for (const b of document.querySelectorAll('[data-top]')) b.setAttribute('aria-pressed', String(b === btn));
-  dash.draw('prio');
-});
+const NEXT = ['prio', 'n-hero', 'nl-hero', 'nw-hero', 'n-lab', 'nl-lab', 'nw-lab', 'n-smith', 'nl-smith', 'nw-smith', 'n-pet', 'nl-pet', 'nw-pet', 'takeaway'];
+const seg = (attr, set) => { for (const btn of document.querySelectorAll('[' + attr + ']')) btn.addEventListener('click', () => {
+  set(btn.getAttribute(attr));
+  for (const b of document.querySelectorAll('[' + attr + ']')) b.setAttribute('aria-pressed', String(b === btn));
+  NEXT.forEach(n => dash.draw(n));
+}); };
+seg('data-mode', v => { C.mode = v; });
+seg('data-rank', v => { C.rank = v; });
+seg('data-top', v => { C.top = +v; });
 
+dash.draw('armies', (el) => {
+  el.replaceChildren();
+  for (const name of Object.keys(C.ARMIES)) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'coc-army'; b.textContent = name;
+    b.setAttribute('aria-pressed', String(C.armies.includes(name)));
+    b.addEventListener('click', () => {
+      C.armies = C.armies.includes(name) ? C.armies.filter(x => x !== name) : [...C.armies, name];
+      try { localStorage.setItem('coc-armies', JSON.stringify(C.armies)); } catch (e) {}
+      dash._recalc();
+    });
+    el.append(b);
+  }
+});
+dash.draw('army-note', (el) => {
+  const n = C.armyUnits().size;
+  el.textContent = C.armies.length ? n + ' troops, spells and siege machines from your armies are weighted up; the rest of the lab is weighted down.' : 'No army picked: the default TH19 war list is used.';
+});
 }
 </script>
 
@@ -625,6 +818,224 @@ dash.draw('ach', (tb) => {
 
 }
 </script>
+<script>
+{
+// Rush score, building planner and level-up timeline.
+const C = window.coc;
+const rushRow = (t) => { const d = dash.data('rush'); return d.status === 'ok' && d.data ? d.data.find(r => r.track === t) : null; };
+dash.draw('rush-all', (el) => { const r = rushRow('all'); el.textContent = r ? r.rushPct + '%' : '—'; el.style.color = r ? (r.rushPct < 3 ? 'var(--color-ok)' : r.rushPct < 12 ? 'var(--color-warn)' : 'var(--color-bad)') : ''; });
+dash.draw('rush-items', (el) => { const r = rushRow('all'); el.textContent = r ? r.rushedItems : '—'; });
+dash.draw('rush-verdict', (el) => {
+  const r = rushRow('all'); if (!r) { el.textContent = '—'; return; }
+  el.textContent = r.rushPct < 3 ? 'Not rushed. Nice.' : r.rushPct < 12 ? 'A little rushed. The "rushed" tags in the priority list show where.' : 'Clearly rushed. Clearing the "rushed" items first is the fastest way to feel stronger in war.';
+});
+for (const [id, t] of [['d-lab', 'lab'], ['d-hero2', 'hero'], ['d-pet', 'pet']]) dash.draw(id, (el) => { const r = rushRow(t); el.textContent = r ? C.fmt(r.days) : '—'; });
+dash.draw('rush-table', (tb) => {
+  tb.replaceChildren();
+  const d = dash.data('rush');
+  if (d.status === 'error') { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.textContent = 'Could not load.'; return; }
+  if (d.status !== 'ok' || !d.data) return;
+  for (const r of d.data.filter(x => x.track !== 'all')) {
+    const tr = tb.insertRow(); tr.dataset.key = r.track;
+    tr.insertCell().textContent = r.label;
+    const a = tr.insertCell(); a.className = 'num'; a.textContent = r.rushPct + '%';
+    const b = tr.insertCell(); b.className = 'num'; b.textContent = r.rushedItems;
+    const c = tr.insertCell(); c.className = 'num'; c.textContent = r.thPct + '%';
+    const t = tr.insertCell(); t.className = 'num'; t.textContent = r.track === 'equipment' ? 'instant' : C.fmt(r.days) + ' days';
+    const need = [r.elixir && C.short(r.elixir) + ' elixir', r.darkElixir && C.short(r.darkElixir) + ' DE', r.gold && C.short(r.gold) + ' gold',
+      r.shiny && C.short(r.shiny) + ' shiny', r.glowy && C.short(r.glowy) + ' glowy', r.starry && C.short(r.starry) + ' starry'].filter(Boolean).join(' · ');
+    const n = tr.insertCell(); n.className = 'coc-why'; n.textContent = (need || 'nothing') + (r.unknown ? ' (+' + r.unknown + ' items with no cost data yet)' : '');
+  }
+});
+
+// ---------- Building planner (reads the in-game export kept in this browser) ----------
+const BWEIGHT = {
+  'Inferno Tower': 10, 'Eagle Artillery': 9, 'Scattershot': 9, 'Monolith': 9, 'Spell Tower': 8, 'Multi-Archer Tower': 8,
+  'Ricochet Cannon': 8, 'Firespitter': 8, 'Super Wizard Tower': 8, 'Multi-Gear Tower': 8, 'X-Bow': 8, 'Revenge Tower': 7,
+  'Air Defense': 7, 'Wizard Tower': 6, 'Bomb Tower': 6, 'Hidden Tesla': 6, 'Air Sweeper': 5, "Builder's Hut": 5,
+  'Archer Tower': 4, 'Cannon': 4, 'Mortar': 4, 'Longshot': 7, 'Smasher': 7, 'Logger': 7,
+  'Laboratory': 10, 'Hero Hall': 9, 'Blacksmith': 7, 'Pet House': 7, 'Clan Castle': 7, 'Army Camp': 6, 'Spell Factory': 5,
+  'Dark Spell Factory': 4, 'Workshop': 5, 'Barracks': 4, 'Dark Barracks': 4
+};
+const KEY = ['Laboratory', 'Hero Hall', 'Blacksmith', 'Pet House', 'Clan Castle', 'Army Camp', 'Spell Factory', 'Dark Spell Factory', 'Workshop', 'Barracks', 'Dark Barracks'];
+const load = () => { try { return JSON.parse(localStorage.getItem('coc-export') || 'null'); } catch (e) { return null; } };
+C.exp = load();
+const analyse = () => {
+  const gd = dash.data('gamedata'), prof = dash.data('profile');
+  if (!C.exp || gd.status !== 'ok') return null;
+  let j; try { j = JSON.parse(C.exp.text); } catch (e) { return {error: 'That text is not valid JSON. Copy it again from the game.'}; }
+  const g = gd.data, home = [];
+  for (const [k, v] of Object.entries(j)) if (Array.isArray(v) && !/2$/.test(k)) for (const e of v) if (e && typeof e === 'object' && e.data != null) home.push({...e, list: k});
+  if (!home.length) return {error: 'No village data found in that text.'};
+  const thEntry = home.find(e => e.data === 1000001);
+  const th = thEntry ? thEntry.lvl : (prof.status === 'ok' ? prof.data[0].townHallLevel : 0);
+  const idUnit = {};
+  for (const [name, list] of Object.entries(g.units)) for (const u of list) idUnit[u.id] = {name, ...u};
+  const saved = typeof j.timestamp === 'number' && j.timestamp > 1e9 ? j.timestamp * 1000 : C.exp.savedAt;
+  const b = [], active = [];
+  let huts = 0;
+  for (const e of home) {
+    const info = g.buildings[String(e.data)];
+    if (info) {
+      if (info.name === "Builder's Hut") huts += e.cnt || 1;
+      if (info.name === "B.O.B's Hut") huts += 1;
+      b.push({id: String(e.data), info, lvl: e.lvl || 0, cnt: e.cnt || 1, timer: e.timer});
+      if (e.timer) active.push({name: info.name, to: (e.lvl || 0) + 1, end: saved + e.timer * 1000, kind: 'builder'});
+    } else if (idUnit[e.data] && e.timer) {
+      const u = idUnit[e.data];
+      active.push({name: u.name, to: (e.lvl || 0) + 1, end: saved + e.timer * 1000, kind: u.kind === 'hero' ? 'builder' : u.kind === 'pet' ? 'pet' : 'lab'});
+    }
+  }
+  const dataMaxTH = Math.max(...Object.values(g.buildings).flatMap(x => x.levels.map(l => l[4] || 0)));
+  const rows = [];
+  let bDays = 0, rushedB = 0;
+  const groups = {};
+  for (const x of b) { const k = x.id + '|' + x.lvl; (groups[k] = groups[k] || {...x, cnt: 0}).cnt += x.cnt; }
+  for (const x of Object.values(groups)) {
+    const levels = x.info.levels, cat = x.info.category;
+    if (!levels.length || cat === 'town-hall') continue;
+    const capAt = (t) => levels.filter(l => (l[4] || 0) <= t).reduce((m, l) => Math.max(m, l[0]), 0);
+    const cap = capAt(th), prev = capAt(th - 1);
+    if (x.lvl >= cap) continue;
+    const rushed = prev && x.lvl < prev;
+    if (rushed && cat !== 'wall') rushedB += x.cnt;
+    for (const l of levels) if (l[0] > x.lvl && l[0] <= cap && cat !== 'wall') bDays += x.cnt * (l[3] || 0) / 86400;
+    if (cat === 'wall') continue;
+    const nx = levels.find(l => l[0] === x.lvl + 1);
+    const w = BWEIGHT[x.info.name] || (cat === 'trap' ? 3 : 2);
+    const gap = (cap - x.lvl) / cap;
+    const value = w * (0.4 + gap) * (rushed ? 1.3 : 1) / Math.sqrt((nx ? nx[3] / 86400 : 4) + 0.5);
+    const scope = ['defense', 'trap', 'guardian'].includes(cat) ? 'defense' : KEY.includes(x.info.name) ? 'key' : 'all';
+    rows.push({name: x.info.name, lvl: x.lvl, cap, cnt: x.cnt, rushed, nx, value, scope});
+  }
+  const top = Math.max(...rows.map(r => r.value), 1e-9);
+  rows.forEach(r => { r.score = Math.round(r.value / top * 100); });
+  const walls = b.filter(x => x.info.category === 'wall');
+  return {th, saved, huts, active, rows, bDays: Math.round(bDays), rushedB, walls, dataMaxTH,
+    labBusy: active.some(a => a.kind === 'lab'), petBusy: active.some(a => a.kind === 'pet'), builderBusy: active.filter(a => a.kind === 'builder').length};
+};
+const card = (label, big, note, cls) => {
+  const c = document.createElement('div'); c.className = 'coc-card';
+  const l = document.createElement('div'); l.className = 'coc-kpi-label'; l.textContent = label;
+  const v = document.createElement('div'); v.className = 'coc-kpi-val' + (cls ? ' ' + cls : ''); v.textContent = big;
+  const n = document.createElement('div'); n.className = 'coc-kpi-note'; n.textContent = note;
+  c.append(l, v, n); return c;
+};
+dash.draw('exp-status', (el) => {
+  if (!C.exp) { el.textContent = 'No export loaded yet.'; return; }
+  const a = analyse();
+  if (a && a.error) { el.textContent = a.error; return; }
+  el.textContent = 'Using the export from ' + d3.timeFormat('%-d %b %H:%M')(new Date(a ? a.saved : C.exp.savedAt)) + (a ? ' · TH' + a.th : '') + '.';
+});
+dash.draw('exp-summary', (el) => {
+  el.replaceChildren();
+  const a = analyse(); if (!a || a.error) return;
+  const now = Date.now();
+  const running = a.active.filter(x => x.end > now);
+  const bBusy = running.filter(x => x.kind === 'builder').length;
+  const idle = Math.max(0, a.huts - bBusy);
+  el.append(
+    card('Builders', a.huts ? idle + ' idle' : bBusy + ' busy', a.huts ? bBusy + ' of ' + a.huts + ' busy right now' : 'Builder count not found in export', idle ? 'coc-pill-bad' : 'coc-pill-ok'),
+    card('Laboratory', running.some(x => x.kind === 'lab') ? 'Busy' : 'Idle', running.some(x => x.kind === 'lab') ? 'Research running' : 'Start a research: see the Laboratory pick above', running.some(x => x.kind === 'lab') ? 'coc-pill-ok' : 'coc-pill-bad'),
+    card('Pet House', running.some(x => x.kind === 'pet') ? 'Busy' : 'Idle', running.some(x => x.kind === 'pet') ? 'Pet upgrade running' : 'Nothing upgrading', running.some(x => x.kind === 'pet') ? 'coc-pill-ok' : 'coc-pill-warn'),
+    card('Buildings below TH18 max', String(a.rushedB), a.rushedB ? 'Rushed buildings get a boost in the list' : 'None rushed', a.rushedB ? 'coc-pill-warn' : 'coc-pill-ok'),
+    card('Builder time left', C.fmt(a.bDays) + ' d', 'Builder-days for buildings and traps up to the levels in the data, walls not counted'));
+});
+dash.draw('exp-th19', (el) => {
+  const a = analyse();
+  if (!a || a.error || a.th <= a.dataMaxTH) { el.hidden = true; return; }
+  el.hidden = false;
+  el.textContent = 'Heads up: the open building data only goes to TH' + a.dataMaxTH + '. Buildings are ranked against their TH' + a.dataMaxTH +
+    ' max, so new TH' + a.th + ' levels are not in the list or the builder-time total yet. The data refreshes on every update, so this fills in once the package adds TH' + a.th + '.';
+});
+dash.draw('exp-def', (tb) => {
+  tb.replaceChildren();
+  const a = analyse();
+  if (!a || a.error) { const td = tb.insertRow().insertCell(); td.colSpan = 7; td.className = 'coc-empty'; td.textContent = a && a.error ? a.error : 'Paste your export above to rank your buildings.'; return; }
+  const sel = document.getElementById('exp-scope'), scope = sel ? sel.value : 'defense';
+  const ok = (r) => scope === 'all' || r.scope === 'defense' || (scope === 'key' && r.scope === 'key');
+  const rows = a.rows.filter(ok).sort((x, y) => y.score - x.score);
+  if (!rows.length) { const td = tb.insertRow().insertCell(); td.colSpan = 7; td.className = 'coc-empty'; td.textContent = 'Everything here is at the max level in the data.'; return; }
+  rows.slice(0, 30).forEach((r, i) => {
+    const tr = tb.insertRow();
+    const rk = document.createElement('span'); rk.className = 'coc-rank' + (i < 3 ? ' top' : ''); rk.textContent = i + 1; tr.insertCell().append(rk);
+    const n = tr.insertCell(); n.textContent = r.name; n.style.fontWeight = '500';
+    if (r.rushed) { const t = document.createElement('span'); t.className = 'coc-tag coc-rushed'; t.textContent = 'rushed'; n.append(' ', t); }
+    const l = tr.insertCell(); l.className = 'num'; l.textContent = r.lvl + ' / ' + r.cap;
+    const c = tr.insertCell(); c.className = 'num'; c.textContent = r.cnt;
+    const co = tr.insertCell(); co.className = 'coc-why'; co.textContent = r.nx ? C.money(r.nx[1], r.nx[2]) + (r.cnt > 1 ? ' each' : '') : '—';
+    const t = tr.insertCell(); t.className = 'num'; t.textContent = r.nx ? C.dur(r.nx[3]) : '—';
+    const sc = tr.insertCell(); const wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;align-items:center;gap:8px';
+    const bar = document.createElement('div'); bar.className = 'coc-bar'; bar.style.flex = '1'; const fill = document.createElement('i'); fill.style.width = r.score + '%'; fill.style.background = 'linear-gradient(90deg, var(--violet), var(--gold))'; bar.append(fill);
+    const num = document.createElement('span'); num.textContent = r.score; num.style.minWidth = '2.5em'; num.style.textAlign = 'right';
+    wrap.append(bar, num); sc.append(wrap);
+  });
+});
+dash.draw('exp-active', (el) => {
+  el.replaceChildren();
+  const a = analyse(); if (!a || a.error) { el.textContent = '—'; return; }
+  const now = Date.now();
+  if (!a.active.length) { el.textContent = 'Nothing was upgrading when you copied the export.'; el.className = 'coc-empty'; return; }
+  el.className = '';
+  const ul = document.createElement('ul'); ul.className = 'coc-tl';
+  for (const x of [...a.active].sort((p, q) => p.end - q.end)) {
+    const li = document.createElement('li');
+    const t = document.createElement('time'); t.textContent = x.end <= now ? 'done' : 'in ' + C.dur((x.end - now) / 1000);
+    const s = document.createElement('span'); const b = document.createElement('b'); b.textContent = x.name; s.append(b, ' to level ' + x.to + ' · ' + ({builder: 'builder', lab: 'lab', pet: 'Pet House'}[x.kind]));
+    li.append(t, s); ul.append(li);
+  }
+  el.append(ul);
+});
+dash.draw('exp-walls', (el) => {
+  el.replaceChildren();
+  const a = analyse(); if (!a || a.error) { el.textContent = '—'; return; }
+  if (!a.walls.length) { el.textContent = 'No walls found in the export.'; return; }
+  const levels = a.walls[0].info.levels, maxL = levels.filter(l => (l[4] || 0) <= a.th).reduce((m, l) => Math.max(m, l[0]), 0);
+  const by = {}; for (const w of a.walls) by[w.lvl] = (by[w.lvl] || 0) + w.cnt;
+  const total = Object.values(by).reduce((x, y) => x + y, 0);
+  const below = Object.entries(by).filter(([l]) => +l < maxL);
+  const cost = below.reduce((s, [l, n]) => { let c = 0; for (const x of levels) if (x[0] > +l && x[0] <= maxL) c += x[1]; return s + c * n; }, 0);
+  const p = document.createElement('p'); p.style.margin = '0 0 8px';
+  p.textContent = total + ' walls. ' + (below.length ? below.reduce((s, [, n]) => s + n, 0) + ' below level ' + maxL + ', about ' + C.short(cost) + ' gold or elixir to bring them all up.' : 'All at level ' + maxL + ' or higher.');
+  el.append(p);
+  const ul = document.createElement('ul'); ul.className = 'coc-tl';
+  for (const [l, n] of Object.entries(by).sort((x, y) => y[0] - x[0])) { const li = document.createElement('li'); const t = document.createElement('time'); t.textContent = 'Level ' + l; li.append(t, n + ' walls'); ul.append(li); }
+  el.append(ul);
+});
+const redrawPlanner = () => ['exp-status', 'exp-summary', 'exp-th19', 'exp-def', 'exp-active', 'exp-walls'].forEach(n => dash.draw(n));
+const loadBtn = document.getElementById('exp-load'), clearBtn = document.getElementById('exp-clear'), input = document.getElementById('exp-input'), scopeSel = document.getElementById('exp-scope');
+if (loadBtn && input) loadBtn.addEventListener('click', () => {
+  const text = input.value.trim(); if (!text) return;
+  C.exp = {text, savedAt: Date.now()};
+  try { localStorage.setItem('coc-export', JSON.stringify(C.exp)); } catch (e) {}
+  input.value = ''; redrawPlanner();
+});
+if (clearBtn) clearBtn.addEventListener('click', () => { C.exp = null; try { localStorage.removeItem('coc-export'); } catch (e) {} redrawPlanner(); });
+if (scopeSel) scopeSel.addEventListener('change', () => dash.draw('exp-def'));
+setInterval(() => { if (C.exp) ['exp-summary', 'exp-active'].forEach(n => dash.draw(n)); }, 60000);
+
+// ---------- Level-up timeline ----------
+dash.draw('timeline', (ul) => {
+  ul.replaceChildren();
+  const d = dash.data('events'), h = dash.data('history');
+  if (d.status !== 'ok') return;
+  if (!d.data.length) {
+    const li = document.createElement('li'); li.className = 'coc-empty';
+    li.textContent = 'No level-ups yet since tracking started' + (h.status === 'ok' && h.data.length ? ' on ' + d3.timeFormat('%-d %b')(new Date(h.data[0].at)) : '') + '. The next finished upgrade shows up here within 30 minutes.';
+    ul.append(li); return;
+  }
+  const label = {hero: 'hero', equipment: 'equipment', troop: 'troop', spell: 'spell', pet: 'pet', siege: 'siege', builder: 'Builder Base', super: 'super troop'};
+  for (const e of [...d.data].reverse().slice(0, 80)) {
+    const li = document.createElement('li');
+    const t = document.createElement('time'); t.textContent = d3.timeFormat('%-d %b %H:%M')(new Date(e.at));
+    const s = document.createElement('span'); const b = document.createElement('b'); b.textContent = e.name;
+    s.append(b, e.unlocked ? ' unlocked at level ' + e.level : ' reached level ' + e.level, ' · ' + (label[e.category] || e.category) + (e.level >= e.maxLevel ? ' · maxed' : ''));
+    li.append(t, s); ul.append(li);
+  }
+});
+}
+</script>
+
 <script>
 dash._redraw();
 dash._load();
