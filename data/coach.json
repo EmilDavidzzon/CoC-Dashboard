@@ -1,28 +1,28 @@
 {
- "headline": "Get a hero upgrade going first, starting with Dragon Duke at 14/30, since your heroes are well below max.",
- "note": "Nothing has leveled up in the last 7 days, so get something running in every building today. Dark Elixir will be tight with heroes and pets both draining it, so heroes come first and the pet is a cheap add-on. Spend your ore on instant equipment upgrades whenever you have enough.",
+ "headline": "Keep every hero upgrading, and put Dragon Duke first since he is far behind at 14 of 30.",
+ "note": "Dark Elixir will be your tight resource, so heroes come before pets and DE troops. Use Elixir on the Lab for your main war army troops. Spend ore on equipment your heroes actually wear.",
  "focus": [
   {
    "where": "Hero Hall",
    "item": "Dragon Duke to 15",
-   "why": "Furthest behind at 14/30, and 250k Dark Elixir for 6 days is fair."
+   "why": "Furthest behind hero, and he wears two equipment pieces."
   },
   {
    "where": "Lab",
-   "item": "Electro Titan to 2",
-   "why": "Only 1/6 and used in war armies, so it is badly rushed."
+   "item": "Giant to 11",
+   "why": "Core war troop, rushed, only 3.5 days for 6.5M Elixir."
   },
   {
    "where": "Pet House",
    "item": "Mighty Yak to 2",
-   "why": "Only 1 day and 40k Dark Elixir for a rushed pet."
+   "why": "Very rushed pet, just 1 day and 40k Dark Elixir."
   },
   {
    "where": "Blacksmith",
-   "item": "Rocket Backpack to 25",
-   "why": "Worn by Dragon Duke, costs only shiny ore, and is instant."
+   "item": "Spiky Ball to 25",
+   "why": "Worn by Barbarian King, costs only shiny ore, instant."
   }
  ],
- "at": "2026-12-18T15:25:04Z",
+ "at": "2026-12-18T15:27:01Z",
  "model": "claude-sonnet-5-5"
 }
