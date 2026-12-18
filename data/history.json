@@ -1,0 +1,22 @@
+{
+ "rows": [
+  {
+   "at": "2026-12-18T13:42:56Z",
+   "warStars": 858,
+   "trophies": 546,
+   "expLevel": 206,
+   "heroLevels": 350,
+   "heroMax": 510,
+   "troopLevels": 230,
+   "troopMax": 335,
+   "spellLevels": 88,
+   "spellMax": 134,
+   "petLevels": 71,
+   "petMax": 160,
+   "siegeLevels": 21,
+   "siegeMax": 36,
+   "equipmentLevels": 452,
+   "equipmentMax": 726
+  }
+ ]
+}

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kungen_Emil · Clash of Clans dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+:root {
+  --color-fg:#ece9f7; --color-fg-muted:#a29fb8; --color-bg:#0b0a14; --color-panel:#151327; --color-border-line:#2a2745;
+  --color-ok:#3ecf8e; --color-warn:#ff9f43; --color-bad:#ff5c7a;
+  --font-anthropic-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  --font-anthropic-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --cds-font-size-caption:12px; --cds-font-size-body:14px; --cds-font-size-heading:17px; --cds-font-size-title:22px; --cds-font-weight-medium:600;
+  --cds-gap-xs:4px; --cds-gap-sm:8px; --cds-gap-md:12px; --cds-gap-lg:16px; --cds-gap-xl:32px;
+  --cds-pad-xs:4px; --cds-pad-sm:8px; --cds-pad-md:12px; --cds-pad-lg:16px; --cds-pad-xl:28px; --cds-radius:12px;
+  --cds-chart-grid:#262341; --cds-chart-axis:#3a3660; --cds-text-secondary:#a29fb8;
+  --cds-surface-popover:#1d1a33; --cds-border:#3a3660; --cds-shadow-popover:0 8px 24px rgba(0,0,0,.45);
+  --cds-dur-slow:500ms; --cds-ease-out:cubic-bezier(.2,.8,.2,1);
+}
+html { background:var(--color-bg); }
+body { margin:0; color:var(--color-fg); font-family:var(--font-anthropic-sans); font-size:var(--cds-font-size-body); line-height:1.5;
+  background:radial-gradient(1200px 600px at 10% -10%, rgba(123,92,255,.18), transparent 60%), radial-gradient(900px 500px at 110% 10%, rgba(242,181,58,.10), transparent 60%), var(--color-bg); min-height:100vh; }
+.page { max-width:1200px; margin:0 auto; padding:24px 20px 48px; }
+.dash-select { background-color:var(--color-panel); color:var(--color-fg); border:1px solid var(--color-border-line); border-radius:8px; padding:6px 10px; font:inherit; }
+.dash-skeleton { }
+.foot { margin-top:40px; color:var(--color-fg-muted); font-size:12px; }
+.foot a { color:var(--color-fg-muted); }
+.coc { --gold:#f2b53a; --gold2:#ffd77a; --violet:#7b5cff; --deep:#16122b; display:flex; flex-direction:column; gap:var(--cds-gap-xl); font-family:var(--font-anthropic-sans); color:var(--color-fg); }
+.coc-banner { position:relative; overflow:hidden; border-radius:calc(var(--cds-radius) * 2); padding:var(--cds-pad-xl); color:#fff; background:radial-gradient(120% 140% at 0% 0%, #3a2a7a 0%, #1b1535 45%, #0d0b1a 100%); border:1px solid rgba(242,181,58,.35); }
+.coc-banner::after { content:""; position:absolute; inset:auto -60px -80px auto; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle, rgba(242,181,58,.35), transparent 70%); pointer-events:none; }
+.coc-banner-top { display:flex; align-items:center; gap:var(--cds-gap-lg); flex-wrap:wrap; }
+.coc-th { flex:none; width:72px; height:72px; border-radius:18px; display:grid; place-items:center; background:linear-gradient(160deg, var(--gold2), var(--gold) 55%, #b07415); color:#2a1a00; box-shadow:0 0 0 3px rgba(255,255,255,.12), 0 8px 24px rgba(242,181,58,.35); text-align:center; line-height:1; }
+.coc-th small { display:block; font-size:11px; letter-spacing:.08em; font-weight:600; }
+.coc-th b { font-size:30px; font-family:var(--font-anthropic-serif); font-weight:400; }
+.coc-name { font-family:var(--font-anthropic-serif); font-weight:400; font-size:clamp(26px, 4vw, 38px); margin:0; line-height:1.1; color:#fff; }
+.coc-sub { color:rgba(255,255,255,.72); font-size:var(--cds-font-size-body); margin-top:4px; }
+.coc-sub span + span::before { content:" · "; color:rgba(255,255,255,.4); }
+.coc-take { margin:var(--cds-gap-lg) 0 0; font-size:var(--cds-font-size-heading); line-height:1.45; color:rgba(255,255,255,.92); max-width:62ch; }
+.coc-take b { color:var(--gold2); font-weight:600; }
+.coc-chips { display:flex; flex-wrap:wrap; gap:var(--cds-gap-sm); margin-top:var(--cds-gap-lg); }
+.coc-chip { border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); border-radius:999px; padding:4px 12px; font-size:var(--cds-font-size-caption); color:rgba(255,255,255,.85); }
+.coc-chip b { color:#fff; font-variant-numeric:tabular-nums; }
+.coc-h { font-size:var(--cds-font-size-title); font-weight:var(--cds-font-weight-medium); margin:0 0 var(--cds-gap-xs); }
+.coc-lead { color:var(--color-fg-muted); margin:0 0 var(--cds-gap-md); max-width:70ch; }
+.coc-grid { display:grid; gap:var(--cds-gap-md); grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); }
+.coc-card { background:var(--color-panel); border:1px solid var(--color-border-line); border-radius:var(--cds-radius); padding:var(--cds-pad-lg); position:relative; }
+.coc-kpi-label { font-size:var(--cds-font-size-caption); color:var(--color-fg-muted); text-transform:uppercase; letter-spacing:.06em; }
+.coc-kpi-val { font-family:var(--font-anthropic-serif); font-weight:400; font-size:34px; font-variant-numeric:tabular-nums; margin-top:4px; min-height:40px; }
+.coc-kpi-bar { height:6px; border-radius:3px; background:var(--cds-chart-grid); margin-top:10px; overflow:hidden; min-height:6px; }
+.coc-kpi-bar i { display:block; height:100%; border-radius:3px; background:linear-gradient(90deg, var(--violet), var(--gold)); }
+.coc-kpi-note { font-size:var(--cds-font-size-caption); color:var(--color-fg-muted); margin-top:6px; }
+.coc-next { display:grid; gap:var(--cds-gap-md); grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); }
+.coc-next .coc-card { border-top:3px solid var(--gold); }
+.coc-next-where { font-size:var(--cds-font-size-caption); text-transform:uppercase; letter-spacing:.06em; color:var(--color-fg-muted); }
+.coc-next-what { font-size:var(--cds-font-size-heading); font-weight:var(--cds-font-weight-medium); margin-top:6px; min-height:24px; }
+.coc-next-lvl { font-variant-numeric:tabular-nums; color:var(--color-fg-muted); margin-top:2px; min-height:20px; }
+.coc-next-why { font-size:var(--cds-font-size-caption); color:var(--color-fg-muted); margin-top:8px; min-height:18px; }
+.coc-toolbar { display:flex; gap:var(--cds-gap-sm); align-items:center; flex-wrap:wrap; margin-bottom:var(--cds-gap-md); }
+.coc-seg { display:inline-flex; border:1px solid var(--color-border-line); border-radius:999px; overflow:hidden; }
+.coc-seg button { border:0; background:transparent; color:var(--color-fg); padding:6px 14px; font:inherit; font-size:var(--cds-font-size-caption); cursor:pointer; }
+.coc-seg button[aria-pressed="true"] { background:var(--gold); color:#2a1a00; font-weight:600; }
+.coc-seg button:focus-visible { outline:2px solid var(--violet); outline-offset:-2px; }
+.coc-tablewrap { overflow-x:auto; }
+.coc-table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:var(--cds-font-size-body); }
+.coc-table th { text-align:left; font-weight:var(--cds-font-weight-medium); font-size:var(--cds-font-size-caption); color:var(--color-fg-muted); text-transform:uppercase; letter-spacing:.05em; padding:8px 10px; border-bottom:1px solid var(--color-border-line); white-space:nowrap; }
+.coc-table td { padding:8px 10px; border-bottom:1px solid var(--color-border-line); vertical-align:middle; }
+.coc-table td.num, .coc-table th.num { text-align:right; }
+.coc-rank { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--cds-chart-grid); font-size:12px; font-weight:600; }
+.coc-rank.top { background:var(--gold); color:#2a1a00; }
+.coc-tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid var(--color-border-line); color:var(--color-fg-muted); white-space:nowrap; }
+.coc-bar { position:relative; height:8px; min-width:80px; border-radius:4px; background:var(--cds-chart-grid); overflow:hidden; }
+.coc-bar i { position:absolute; inset:0 auto 0 0; border-radius:4px; }
+.coc-why { font-size:var(--cds-font-size-caption); color:var(--color-fg-muted); }
+.coc-heroes { display:grid; gap:var(--cds-gap-md); grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); min-height:120px; }
+.coc-hero { display:flex; gap:var(--cds-gap-md); align-items:center; }
+.coc-hero svg { flex:none; }
+.coc-hero-name { font-weight:var(--cds-font-weight-medium); }
+.coc-hero-lvl { font-variant-numeric:tabular-nums; color:var(--color-fg-muted); font-size:var(--cds-font-size-caption); }
+.coc-eq { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+.coc-eq span { font-size:11px; padding:2px 7px; border-radius:6px; background:var(--cds-chart-grid); white-space:nowrap; }
+.coc-eq span.max { background:rgba(242,181,58,.22); }
+.coc-chart { position:relative; min-height:260px; }
+.coc-tip { position:absolute; pointer-events:none; background:var(--cds-surface-popover); border:1px solid var(--cds-border); box-shadow:var(--cds-shadow-popover); border-radius:8px; padding:6px 10px; font-size:var(--cds-font-size-caption); white-space:nowrap; z-index:5; }
+.coc-chart text { fill:var(--cds-text-secondary); font-size:var(--cds-font-size-caption); }
+.coc-two { display:grid; gap:var(--cds-gap-lg); grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); }
+.coc-select { min-width:180px; }
+.coc-empty { color:var(--color-fg-muted); font-size:var(--cds-font-size-caption); }
+.coc-def { border-left:3px solid var(--violet); }
+.coc details summary { cursor:pointer; font-weight:var(--cds-font-weight-medium); }
+.coc details p, .coc details li { color:var(--color-fg-muted); max-width:75ch; }
+@media (prefers-reduced-motion: no-preference) { .coc-kpi-bar i, .coc-bar i { transition:width var(--cds-dur-slow) var(--cds-ease-out); } }
+</style>
+</head>
+<body>
+<main class="page">
+
+<div class="coc">
+
+<header class="coc-banner" id="banner">
+  <div class="coc-banner-top">
+    <div class="coc-th"><div><small>TOWN HALL</small><b data-draw="th" data-source="profile" data-field="townHallLevel" data-row="0">—</b></div></div>
+    <div>
+      <h1 class="coc-name" data-draw="pname" data-source="profile" data-field="name" data-row="0">—</h1>
+      <div class="coc-sub"><span data-draw="clan" data-source="profile" data-field="clanName" data-row="0">—</span><span data-draw="league" data-source="profile" data-field="league" data-row="0">—</span><span>Updated <span data-draw="fetched" data-source="profile" data-field="fetchedAt" data-row="0">—</span></span></div>
+    </div>
+  </div>
+  <p class="coc-take" data-draw="takeaway">—</p>
+  <div class="coc-chips">
+    <span class="coc-chip">EXP <b data-draw="exp" data-source="profile" data-field="expLevel" data-row="0">—</b></span>
+    <span class="coc-chip">War stars <b data-draw="stars" data-source="profile" data-field="warStars" data-row="0">—</b></span>
+    <span class="coc-chip">Trophies <b data-draw="troph" data-source="profile" data-field="trophies" data-row="0">—</b></span>
+    <span class="coc-chip">Best <b data-draw="best" data-source="profile" data-field="bestTrophies" data-row="0">—</b></span>
+    <span class="coc-chip">Builder Hall <b data-draw="bh" data-source="profile" data-field="builderHallLevel" data-row="0">—</b></span>
+    <span class="coc-chip">Donated <b data-draw="don" data-source="profile" data-field="donations" data-row="0">—</b></span>
+    <span class="coc-chip">Capital gold <b data-draw="cap" data-source="profile" data-field="clanCapitalContributions" data-row="0">—</b></span>
+  </div>
+</header>
+
+<section id="overview">
+  <h2 class="coc-h">How maxed is the account</h2>
+  <p class="coc-lead">Share of all possible levels you have, per upgrade track, against the game's current max. Super troops and the Builder Base are left out of the home total.</p>
+  <div class="coc-grid">
+    <div class="coc-card" id="kpi-home" data-embeddable><div class="coc-kpi-label">Home village</div><div class="coc-kpi-val dash-skeleton" data-draw="k-home" data-source="overall" data-field="homePct" data-row="0">—</div><div class="coc-kpi-bar" data-draw="kb-home"></div><div class="coc-kpi-note"><span data-draw="k-maxed" data-source="overall" data-field="unitsMaxed" data-row="0">—</span> of <span data-draw="k-total" data-source="overall" data-field="unitsTotal" data-row="0">—</span> items maxed</div></div>
+    <div class="coc-card" id="kpi-hero"><div class="coc-kpi-label">Heroes</div><div class="coc-kpi-val dash-skeleton" data-draw="k-hero" data-source="catProgress" data-field="pct" data-where="category=hero">—</div><div class="coc-kpi-bar" data-draw="kb-hero"></div><div class="coc-kpi-note"><span data-draw="kr-hero" data-source="catProgress" data-field="remaining" data-where="category=hero">—</span> levels to go</div></div>
+    <div class="coc-card" id="kpi-troop"><div class="coc-kpi-label">Troops</div><div class="coc-kpi-val dash-skeleton" data-draw="k-troop" data-source="catProgress" data-field="pct" data-where="category=troop">—</div><div class="coc-kpi-bar" data-draw="kb-troop"></div><div class="coc-kpi-note"><span data-draw="kr-troop" data-source="catProgress" data-field="remaining" data-where="category=troop">—</span> levels to go</div></div>
+    <div class="coc-card" id="kpi-spell"><div class="coc-kpi-label">Spells</div><div class="coc-kpi-val dash-skeleton" data-draw="k-spell" data-source="catProgress" data-field="pct" data-where="category=spell">—</div><div class="coc-kpi-bar" data-draw="kb-spell"></div><div class="coc-kpi-note"><span data-draw="kr-spell" data-source="catProgress" data-field="remaining" data-where="category=spell">—</span> levels to go</div></div>
+    <div class="coc-card" id="kpi-equipment"><div class="coc-kpi-label">Equipment</div><div class="coc-kpi-val dash-skeleton" data-draw="k-equipment" data-source="catProgress" data-field="pct" data-where="category=equipment">—</div><div class="coc-kpi-bar" data-draw="kb-equipment"></div><div class="coc-kpi-note"><span data-draw="kr-equipment" data-source="catProgress" data-field="remaining" data-where="category=equipment">—</span> levels to go</div></div>
+    <div class="coc-card" id="kpi-pet"><div class="coc-kpi-label">Pets</div><div class="coc-kpi-val dash-skeleton" data-draw="k-pet" data-source="catProgress" data-field="pct" data-where="category=pet">—</div><div class="coc-kpi-bar" data-draw="kb-pet"></div><div class="coc-kpi-note"><span data-draw="kr-pet" data-source="catProgress" data-field="remaining" data-where="category=pet">—</span> levels to go</div></div>
+    <div class="coc-card" id="kpi-siege"><div class="coc-kpi-label">Siege machines</div><div class="coc-kpi-val dash-skeleton" data-draw="k-siege" data-source="catProgress" data-field="pct" data-where="category=siege">—</div><div class="coc-kpi-bar" data-draw="kb-siege"></div><div class="coc-kpi-note"><span data-draw="kr-siege" data-source="catProgress" data-field="remaining" data-where="category=siege">—</span> levels to go</div></div>
+  </div>
+</section>
+
+<section id="next-up">
+  <h2 class="coc-h">Start these next</h2>
+  <p class="coc-lead">The highest-scoring item for each upgrade building, using the mode picked in the priority list below.</p>
+  <div class="coc-next">
+    <div class="coc-card" id="next-hero"><div class="coc-next-where">Hero Hall</div><div class="coc-next-what" data-draw="n-hero">—</div><div class="coc-next-lvl" data-draw="nl-hero">—</div><div class="coc-next-why" data-draw="nw-hero">—</div></div>
+    <div class="coc-card" id="next-lab"><div class="coc-next-where">Laboratory</div><div class="coc-next-what" data-draw="n-lab">—</div><div class="coc-next-lvl" data-draw="nl-lab">—</div><div class="coc-next-why" data-draw="nw-lab">—</div></div>
+    <div class="coc-card" id="next-smith"><div class="coc-next-where">Blacksmith</div><div class="coc-next-what" data-draw="n-smith">—</div><div class="coc-next-lvl" data-draw="nl-smith">—</div><div class="coc-next-why" data-draw="nw-smith">—</div></div>
+    <div class="coc-card" id="next-pet"><div class="coc-next-where">Pet House</div><div class="coc-next-what" data-draw="n-pet">—</div><div class="coc-next-lvl" data-draw="nl-pet">—</div><div class="coc-next-why" data-draw="nw-pet">—</div></div>
+  </div>
+</section>
+
+<section id="priorities">
+  <h2 class="coc-h">Upgrade priority list</h2>
+  <p class="coc-lead">Every unfinished upgrade, scored by how much it matters at TH19 and how far behind it is. Defense mode leans on heroes and their equipment, since they fight on your base too. Offense mode leans on the war army.</p>
+  <div class="coc-toolbar">
+    <div class="coc-seg" role="group" aria-label="Scoring mode">
+      <button type="button" data-mode="scoreBalanced" aria-pressed="true">Balanced</button>
+      <button type="button" data-mode="scoreDefense" aria-pressed="false">Defense</button>
+      <button type="button" data-mode="scoreOffense" aria-pressed="false">War offense</button>
+    </div>
+    <div class="coc-seg" role="group" aria-label="How many rows">
+      <button type="button" data-top="15" aria-pressed="true">Top 15</button>
+      <button type="button" data-top="999" aria-pressed="false">All</button>
+    </div>
+  </div>
+  <div class="coc-card coc-tablewrap" id="priority-table" data-embeddable>
+    <table class="coc-table" data-source="scored" data-row-key="key">
+      <thead><tr><th>#</th><th data-field="name">Upgrade</th><th data-field="where">Where</th><th class="num" data-field="level">Now</th><th class="num" data-field="maxLevel">Max</th><th>Score</th><th data-field="reason">Why</th></tr></thead>
+      <tbody data-draw="prio"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="heroes">
+  <h2 class="coc-h">Heroes and equipment</h2>
+  <p class="coc-lead">Ring shows level against max. Gold chips are maxed equipment currently worn.</p>
+  <div class="coc-heroes" data-draw="herocards" data-source="units">—</div>
+</section>
+
+<section id="tracks" class="coc-two">
+  <div class="coc-card" id="track-chart" data-embeddable>
+    <h3 class="coc-h" style="font-size:var(--cds-font-size-heading)">Progress by track</h3>
+    <div class="coc-chart" data-draw="trackbars" data-source="catProgress">—</div>
+  </div>
+  <div class="coc-card" id="trend-chart" data-embeddable>
+    <h3 class="coc-h" style="font-size:var(--cds-font-size-heading)">Progress over time</h3>
+    <div class="coc-chart" data-draw="trend" data-source="history">—</div>
+  </div>
+</section>
+
+<section id="forecast">
+  <h2 class="coc-h">Forecast</h2>
+  <p class="coc-lead">Levels gained per day since the first snapshot, and how long each track takes to max at that pace. It needs at least half a day of history, so it fills in after a couple of scheduled updates.</p>
+  <div class="coc-card coc-tablewrap" id="forecast-table">
+    <table class="coc-table" data-source="forecast" data-row-key="category">
+      <thead><tr><th data-field="label">Track</th><th class="num" data-field="remaining">Levels left</th><th class="num" data-field="perDay">Levels per day</th><th class="num" data-field="etaDays">Days to max</th><th data-field="etaDate">Max by</th></tr></thead>
+      <tbody data-draw="fc"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="defense">
+  <h2 class="coc-h">Defense readiness</h2>
+  <div class="coc-card coc-def">
+    <p style="margin-top:0">Your heroes defend your base, so their levels count for defense. Their combined level is <b data-draw="d-hero" data-source="catProgress" data-field="pct" data-where="category=hero">—</b> of max, and every Hero Hall upgrade raises it.</p>
+    <p class="coc-empty" style="margin-bottom:0">The Clash of Clans API does not return building or wall levels, so defenses such as Inferno Towers, Scattershots, Monoliths and walls are not scored here. A building planner would need the in-game Data Export (Settings, More Settings, Data Export, Copy) added to this repo.</p>
+  </div>
+</section>
+
+<section id="explorer">
+  <h2 class="coc-h">Everything, item by item</h2>
+  <div class="coc-toolbar">
+    <select class="dash-select coc-select" id="cat-filter" aria-label="Track">
+      <option value="">All tracks</option>
+      <option value="hero">Heroes</option>
+      <option value="equipment">Equipment</option>
+      <option value="troop">Troops</option>
+      <option value="spell">Spells</option>
+      <option value="pet">Pets</option>
+      <option value="siege">Siege machines</option>
+      <option value="builder">Builder Base</option>
+      <option value="super">Super troops</option>
+    </select>
+    <span class="coc-empty">Sorted by how far each item is from max.</span>
+  </div>
+  <div class="coc-card coc-tablewrap" id="unit-table">
+    <table class="coc-table" data-source="units" data-row-key="key">
+      <thead><tr><th data-field="name">Item</th><th data-field="category">Track</th><th class="num" data-field="level">Level</th><th class="num" data-field="maxLevel">Max</th><th>Progress</th><th data-field="equippedOn">Worn by</th></tr></thead>
+      <tbody data-draw="units"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="achievements">
+  <h2 class="coc-h">Achievements close to the next star</h2>
+  <div class="coc-card coc-tablewrap">
+    <table class="coc-table" data-source="achNear" data-row-key="name">
+      <thead><tr><th data-field="name">Achievement</th><th data-field="info">Goal</th><th class="num" data-field="value">Now</th><th class="num" data-field="target">Target</th><th data-field="pct">Progress</th></tr></thead>
+      <tbody data-draw="ach"></tbody>
+    </table>
+  </div>
+</section>
+
+<details id="method">
+  <summary>How the priority score works</summary>
+  <p>Each unfinished item gets a weight for how much it matters at TH19. Heroes weigh 10, worn equipment 8, core war spells 7 (Rage, Freeze, Invisibility, Recall, Overgrowth, Revive, Totem, Earthquake), core war troops 6 (Root Rider, Druid, Electro Titan, Thrower, Dragon, Electro Dragon, Dragon Rider, Hog Rider, Miner, Yeti, Furnace, Meteor Golem, Apprentice Warden, Headhunter), top pets 5, siege machines 3 to 4, and everything else 3. Unworn equipment weighs 3.</p>
+  <p>The score is weight times (0.4 plus the share of levels still missing), so items that matter and are far behind rise to the top. Defense mode multiplies heroes by 1.6, worn equipment by 1.2 and everything else by 0.5. War offense mode multiplies core troops, spells and siege machines by 1.3 and pets by 1.1. Scores are scaled so the top item is 100.</p>
+  <p>This follows the usual advice for high Town Halls: keep heroes upgrading nonstop, push the equipment you actually use, then the troops and spells of your main war army. Which troops count as core is a judgment call and the meta moves, so the lists are easy to edit at the top of the scoring script in index.html.</p>
+  <p>"Max" is the game's overall max level from the API. At TH19 that should match your cap, but some items may cap lower at your Town Hall.</p>
+</details>
+
+</div>
+
+<footer class="foot">Data from the official Clash of Clans API, fetched by a GitHub Action twice a day. Not affiliated with or endorsed by Supercell. Source and settings: <a href="https://github.com/EmilDavidzzon/CoC-Dashboard">github.com/EmilDavidzzon/CoC-Dashboard</a>.</footer>
+</main>
+<script>
+// Tiny stand-in for the data layer: loads data/*.json, runs the calculations, draws each part.
+window.dash = (() => {
+  const src = {}, calcs = [], draws = {}; let failed = false;
+  const run = (name) => document.querySelectorAll('[data-draw="' + name + '"]').forEach(el => { try { draws[name](el); } catch (e) { console.error(name, e); } });
+  return {
+    colors: ['#7b5cff', '#f2b53a', '#3ecf8e', '#4cc3ff', '#ff6b8a', '#c08bff'],
+    calc: (id, o) => { calcs.push([id, o]); },
+    data: (id) => failed ? {status: 'error', data: []} : src[id] === undefined ? {status: 'loading', data: []} : {status: 'ok', data: src[id]},
+    draw: (name, fn) => { if (fn) draws[name] = fn; else run(name); },
+    _load: async () => {
+      try {
+        await Promise.all(['units', 'profile', 'achievements', 'history'].map(async (n) => {
+          const r = await fetch('data/' + n + '.json?v=' + Date.now());
+          if (!r.ok) throw new Error(n + ': HTTP ' + r.status);
+          src[n] = (await r.json()).rows;
+        }));
+        for (const [id, o] of calcs) src[id] = o.fn(...o.inputs.map(i => src[i]));
+      } catch (e) { console.error(e); failed = true; }
+      Object.keys(draws).forEach(run);
+    },
+    _redraw: () => Object.keys(draws).forEach(run)
+  };
+})();
+</script>
+<script>
+{
+// Scoring algorithm and summaries, worked out from the data files.
+dash.calc('scored', {
+  inputs: ['units'],
+  title: 'Upgrade priority scores',
+  description: 'Weight by importance at TH19 times how far each item is from max, in three modes.',
+  fn: (units) => {
+    const coreSpells = ['Rage Spell','Freeze Spell','Invisibility Spell','Recall Spell','Overgrowth Spell','Revive Spell','Totem Spell','Earthquake Spell'];
+    const coreTroops = ['Root Rider','Druid','Electro Titan','Thrower','Dragon','Electro Dragon','Dragon Rider','Hog Rider','Miner','Yeti','Furnace','Meteor Golem','Apprentice Warden','Headhunter'];
+    const topPets = ['Phoenix','Angry Jelly','Electro Owl','Sneezy','Spirit Fox','Frosty','Poison Lizard'];
+    const topSiege = ['Log Launcher','Flame Flinger','Siege Barracks','Battle Blimp','Stone Slammer'];
+    const where = {hero:'Hero Hall', equipment:'Blacksmith', pet:'Pet House', troop:'Laboratory', spell:'Laboratory', siege:'Laboratory'};
+    const rows = [];
+    for (const u of units) {
+      const c = u.category;
+      if (!where[c] || u.level >= u.maxLevel) continue;
+      let w = 3, why = '';
+      if (c === 'hero') { w = 10; why = 'Hero, fights on attack and defense'; }
+      else if (c === 'equipment') { w = u.equippedOn ? 8 : 3; why = u.equippedOn ? 'Worn by ' + u.equippedOn : 'Not worn right now'; }
+      else if (c === 'spell') { w = coreSpells.includes(u.name) ? 7 : 4; why = w === 7 ? 'Core war spell' : 'Situational spell'; }
+      else if (c === 'troop') { w = coreTroops.includes(u.name) ? 6 : 3; why = w === 6 ? 'Core TH19 war troop' : 'Niche troop'; }
+      else if (c === 'pet') { w = topPets.includes(u.name) ? 5 : 3; why = w === 5 ? 'Top pet' : 'Lower-value pet'; }
+      else if (c === 'siege') { w = topSiege.includes(u.name) ? 4 : 3; why = 'Siege machine'; }
+      const gap = (u.maxLevel - u.level) / u.maxLevel;
+      const base = w * (0.4 + gap);
+      const core = (c === 'troop' && w === 6) || (c === 'spell' && w === 7) || c === 'siege';
+      const def = base * (c === 'hero' ? 1.6 : (c === 'equipment' && u.equippedOn) ? 1.2 : 0.5);
+      const off = base * (core ? 1.3 : c === 'pet' ? 1.1 : 1);
+      rows.push({key: u.key, name: u.name, category: c, where: where[c], level: u.level, maxLevel: u.maxLevel,
+        behind: u.maxLevel - u.level, reason: why + ', ' + (u.maxLevel - u.level) + ' levels behind',
+        rawBalanced: base, rawDefense: def, rawOffense: off});
+    }
+    const top = {B: Math.max(...rows.map(r => r.rawBalanced)), D: Math.max(...rows.map(r => r.rawDefense)), O: Math.max(...rows.map(r => r.rawOffense))};
+    return rows.map(r => ({key: r.key, name: r.name, category: r.category, where: r.where, level: r.level, maxLevel: r.maxLevel, behind: r.behind, reason: r.reason,
+      scoreBalanced: Math.round(r.rawBalanced / top.B * 100), scoreDefense: Math.round(r.rawDefense / top.D * 100), scoreOffense: Math.round(r.rawOffense / top.O * 100)}));
+  }
+});
+
+dash.calc('catProgress', {
+  inputs: ['units'],
+  title: 'Progress per upgrade track',
+  description: 'Sum of current levels over sum of max levels, per track.',
+  fn: (units) => {
+    const order = [['hero','Heroes'],['equipment','Equipment'],['troop','Troops'],['spell','Spells'],['pet','Pets'],['siege','Siege'],['builder','Builder Base']];
+    return order.map(([c, label]) => {
+      const us = units.filter(u => u.category === c);
+      const lv = us.reduce((s, u) => s + u.level, 0), mx = us.reduce((s, u) => s + u.maxLevel, 0);
+      return {category: c, label, levels: lv, max: mx, remaining: mx - lv, pct: mx ? Math.round(lv / mx * 1000) / 10 : 0,
+        maxed: us.filter(u => u.level >= u.maxLevel).length, count: us.length};
+    });
+  }
+});
+
+dash.calc('overall', {
+  inputs: ['units'],
+  title: 'Home village completion',
+  description: 'All home tracks together, super troops left out.',
+  fn: (units) => {
+    const us = units.filter(u => u.category !== 'super' && u.category !== 'builder');
+    const lv = us.reduce((s, u) => s + u.level, 0), mx = us.reduce((s, u) => s + u.maxLevel, 0);
+    return [{homePct: Math.round(lv / mx * 1000) / 10, unitsMaxed: us.filter(u => u.level >= u.maxLevel).length, unitsTotal: us.length}];
+  }
+});
+
+dash.calc('forecast', {
+  inputs: ['history'],
+  title: 'Time to max at current pace',
+  description: 'Levels gained per day between the first and latest snapshot.',
+  fn: (history) => {
+    const tracks = [['hero','Heroes'],['equipment','Equipment'],['troop','Troops'],['spell','Spells'],['pet','Pets'],['siege','Siege']];
+    const h = [...history].sort((a, b) => a.at < b.at ? -1 : 1);
+    const first = h[0], last = h[h.length - 1];
+    const days = h.length > 1 ? (new Date(last.at) - new Date(first.at)) / 864e5 : 0;
+    return tracks.map(([c, label]) => {
+      const remaining = last[c + 'Max'] - last[c + 'Levels'];
+      const perDay = days >= 0.5 ? Math.round((last[c + 'Levels'] - first[c + 'Levels']) / days * 100) / 100 : null;
+      const etaDays = perDay && perDay > 0 ? Math.round(remaining / perDay) : null;
+      const etaDate = etaDays != null ? new Date(new Date(last.at).getTime() + etaDays * 864e5).toISOString().slice(0, 10) : null;
+      return {category: c, label, remaining, perDay, etaDays, etaDate};
+    });
+  }
+});
+
+dash.calc('achNear', {
+  inputs: ['achievements'],
+  title: 'Achievements near the next star',
+  description: 'Unfinished achievements, closest to their next target first.',
+  fn: (achievements) => achievements.filter(a => a.value < a.target)
+    .map(a => ({name: a.name, info: a.info, value: a.value, target: a.target, pct: Math.round(a.value / a.target * 1000) / 10}))
+    .sort((a, b) => b.pct - a.pct).slice(0, 12)
+});
+
+window.coc = {
+  mode: 'scoreBalanced', top: 15,
+  fmt: d3.format(','),
+  ok: (...ids) => ids.every(id => dash.data(id).status === 'ok'),
+  loading: (...ids) => ids.some(id => dash.data(id).status === 'loading'),
+  unskel: (el, ...ids) => { if (!window.coc.loading(...ids)) el.classList.remove('dash-skeleton'); },
+  grad: (p) => p >= 100 ? 'var(--gold)' : p >= 75 ? 'var(--color-ok)' : p >= 50 ? 'var(--violet)' : 'var(--color-warn)'
+};
+
+}
+</script>
+
+<script>
+{
+// Banner and headline numbers.
+const C = window.coc;
+const prof = (f, fmt) => (el) => { const d = dash.data('profile'); if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; } const v = d.data[0][f]; el.textContent = v == null || v === '' ? '—' : fmt ? fmt(v) : v; };
+dash.draw('th', prof('townHallLevel'));
+dash.draw('pname', prof('name'));
+dash.draw('clan', prof('clanName'));
+dash.draw('league', prof('league'));
+dash.draw('fetched', prof('fetchedAt', v => d3.timeFormat('%-d %b, %H:%M')(new Date(v))));
+dash.draw('exp', prof('expLevel'));
+dash.draw('stars', prof('warStars', C.fmt));
+dash.draw('troph', prof('trophies', C.fmt));
+dash.draw('best', prof('bestTrophies', C.fmt));
+dash.draw('bh', prof('builderHallLevel'));
+dash.draw('don', prof('donations', C.fmt));
+dash.draw('cap', prof('clanCapitalContributions', C.fmt));
+
+dash.draw('k-home', (el) => { const d = dash.data('overall'); C.unskel(el, 'overall'); el.textContent = d.status === 'ok' && d.data ? d.data[0].homePct + '%' : '—'; });
+dash.draw('kb-home', (el) => { const d = dash.data('overall'); el.replaceChildren(); if (d.status !== 'ok' || !d.data) return; const i = document.createElement('i'); i.style.width = d.data[0].homePct + '%'; el.append(i); });
+dash.draw('k-maxed', (el) => { const d = dash.data('overall'); el.textContent = d.status === 'ok' && d.data ? d.data[0].unitsMaxed : '—'; });
+dash.draw('k-total', (el) => { const d = dash.data('overall'); el.textContent = d.status === 'ok' && d.data ? d.data[0].unitsTotal : '—'; });
+for (const c of ['hero', 'troop', 'spell', 'equipment', 'pet', 'siege']) {
+  const row = () => { const d = dash.data('catProgress'); return d.status === 'ok' && d.data ? d.data.find(r => r.category === c) : null; };
+  dash.draw('k-' + c, (el) => { C.unskel(el, 'catProgress'); const r = row(); el.textContent = r ? r.pct + '%' : '—'; });
+  dash.draw('kb-' + c, (el) => { el.replaceChildren(); const r = row(); if (!r) return; const i = document.createElement('i'); i.style.width = r.pct + '%'; el.append(i); });
+  dash.draw('kr-' + c, (el) => { const r = row(); el.textContent = r ? C.fmt(r.remaining) : '—'; });
+}
+dash.draw('d-hero', (el) => { const d = dash.data('catProgress'); const r = d.status === 'ok' && d.data ? d.data.find(x => x.category === 'hero') : null; el.textContent = r ? r.pct + '%' : '—'; });
+
+dash.draw('takeaway', (el) => {
+  const o = dash.data('overall'), cp = dash.data('catProgress'), s = dash.data('scored');
+  if (![o, cp, s].every(d => d.status === 'ok' && d.data && d.data.length)) { el.textContent = '—'; return; }
+  const tracks = cp.data.filter(r => r.category !== 'builder');
+  const worst = tracks.reduce((a, b) => a.pct < b.pct ? a : b);
+  const best = [...s.data].sort((a, b) => b.scoreBalanced - a.scoreBalanced)[0];
+  const b = (t) => { const x = document.createElement('b'); x.textContent = t; return x; };
+  el.replaceChildren('Home village is ', b(o.data[0].homePct + '% maxed'), '. The furthest-behind track is ', b(worst.label.toLowerCase() + ' at ' + worst.pct + '%'),
+    ', and the single most valuable upgrade right now is ', b(best.name + ' ' + best.level + ' → ' + (best.level + 1)), ' in the ' + best.where + '.');
+});
+
+}
+</script>
+
+<script>
+{
+// Next-up cards and the priority table.
+const C = window.coc;
+const sorted = () => { const s = dash.data('scored'); return s.status === 'ok' && s.data ? [...s.data].sort((a, b) => b[C.mode] - a[C.mode] || b.behind - a.behind) : null; };
+const pick = (whereName) => { const r = sorted(); return r ? r.find(x => x.where === whereName) : null; };
+for (const [id, w] of [['hero', 'Hero Hall'], ['lab', 'Laboratory'], ['smith', 'Blacksmith'], ['pet', 'Pet House']]) {
+  dash.draw('n-' + id, (el) => { const r = pick(w); el.textContent = sorted() ? (r ? r.name : 'Everything maxed') : '—'; });
+  dash.draw('nl-' + id, (el) => { const r = pick(w); el.textContent = r ? 'Level ' + r.level + ' → ' + (r.level + 1) + ' of ' + r.maxLevel : (sorted() ? '' : '—'); });
+  dash.draw('nw-' + id, (el) => { const r = pick(w); el.textContent = r ? r.reason + ' · score ' + r[C.mode] : (sorted() ? '' : '—'); });
+}
+
+dash.draw('prio', (tb) => {
+  tb.replaceChildren();
+  const s = dash.data('scored');
+  if (s.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.textContent = 'Could not load the upgrade data.'; return; }
+  const rows = sorted(); if (!rows) return;
+  rows.slice(0, C.top).forEach((r, i) => {
+    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.key);
+    const rk = document.createElement('span'); rk.className = 'coc-rank' + (i < 3 ? ' top' : ''); rk.textContent = i + 1; tr.insertCell().append(rk);
+    const n = tr.insertCell(); n.textContent = r.name; n.style.fontWeight = '500';
+    const wt = document.createElement('span'); wt.className = 'coc-tag'; wt.textContent = r.where; tr.insertCell().append(wt);
+    const a = tr.insertCell(); a.className = 'num'; a.textContent = r.level;
+    const m = tr.insertCell(); m.className = 'num'; m.textContent = r.maxLevel;
+    const sc = tr.insertCell(); const wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;align-items:center;gap:8px';
+    const bar = document.createElement('div'); bar.className = 'coc-bar'; bar.style.flex = '1'; const fill = document.createElement('i'); fill.style.width = r[C.mode] + '%'; fill.style.background = 'linear-gradient(90deg, var(--violet), var(--gold))'; bar.append(fill);
+    const num = document.createElement('span'); num.textContent = r[C.mode]; num.style.minWidth = '2.5em'; num.style.textAlign = 'right';
+    wrap.append(bar, num); sc.append(wrap);
+    const why = tr.insertCell(); why.className = 'coc-why'; why.textContent = r.reason;
+  });
+});
+
+for (const btn of document.querySelectorAll('[data-mode]')) btn.addEventListener('click', () => {
+  C.mode = btn.dataset.mode;
+  for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', String(b === btn));
+  for (const n of ['prio', 'n-hero', 'nl-hero', 'nw-hero', 'n-lab', 'nl-lab', 'nw-lab', 'n-smith', 'nl-smith', 'nw-smith', 'n-pet', 'nl-pet', 'nw-pet']) dash.draw(n);
+});
+for (const btn of document.querySelectorAll('[data-top]')) btn.addEventListener('click', () => {
+  C.top = +btn.dataset.top;
+  for (const b of document.querySelectorAll('[data-top]')) b.setAttribute('aria-pressed', String(b === btn));
+  dash.draw('prio');
+});
+
+}
+</script>
+
+<script>
+{
+// Hero cards with progress rings.
+const C = window.coc;
+dash.draw('herocards', (el) => {
+  el.replaceChildren();
+  const d = dash.data('units');
+  if (d.status === 'error') { el.textContent = 'Could not load hero data.'; return; }
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const heroes = d.data.filter(u => u.category === 'hero' || (u.category === 'builder' && /Machine|Copter/.test(u.name)));
+  const eq = d.data.filter(u => u.category === 'equipment' && u.equippedOn);
+  for (const h of heroes) {
+    const p = h.level / h.maxLevel;
+    const card = document.createElement('div'); card.className = 'coc-card coc-hero';
+    const size = 64, r = 26, circ = 2 * Math.PI * r;
+    const svg = d3.create('svg').attr('width', size).attr('height', size).attr('role', 'img').attr('aria-label', h.name + ' level ' + h.level + ' of ' + h.maxLevel);
+    svg.append('circle').attr('cx', 32).attr('cy', 32).attr('r', r).attr('fill', 'none').style('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 7);
+    svg.append('circle').attr('cx', 32).attr('cy', 32).attr('r', r).attr('fill', 'none').style('stroke', C.grad(p * 100)).attr('stroke-width', 7)
+      .attr('stroke-linecap', 'round').attr('stroke-dasharray', `${circ * p} ${circ}`).attr('transform', 'rotate(-90 32 32)');
+    svg.append('text').attr('x', 32).attr('y', 36).attr('text-anchor', 'middle').style('font-size', '13px').style('font-weight', '600').style('fill', 'var(--color-fg)').text(Math.round(p * 100) + '%');
+    const info = document.createElement('div');
+    const nm = document.createElement('div'); nm.className = 'coc-hero-name'; nm.textContent = h.name;
+    const lv = document.createElement('div'); lv.className = 'coc-hero-lvl';
+    const lvn = document.createElement('span'); lvn.textContent = h.level; lvn.dataset.source = 'units'; lvn.dataset.field = 'level'; lvn.dataset.where = 'key=' + h.key;
+    lv.append('Level ', lvn, ' / ' + h.maxLevel + (h.category === 'builder' ? ' · Builder Base' : ''));
+    const chips = document.createElement('div'); chips.className = 'coc-eq';
+    for (const e of eq.filter(e => e.equippedOn === h.name)) { const s = document.createElement('span'); if (e.level >= e.maxLevel) s.className = 'max'; s.textContent = e.name + ' ' + e.level + '/' + e.maxLevel; chips.append(s); }
+    info.append(nm, lv, chips);
+    card.append(svg.node(), info); el.append(card);
+  }
+});
+
+}
+</script>
+
+<script>
+{
+// Charts: progress by track, and trend over time.
+const C = window.coc;
+dash.draw('trackbars', (el) => {
+  el.replaceChildren();
+  const d = dash.data('catProgress');
+  if (d.status === 'error') { el.textContent = 'Could not load.'; return; }
+  if (d.status !== 'ok' || !d.data) { el.textContent = '—'; return; }
+  const rows = d.data, W = el.clientWidth || 320, rowH = 34, m = {t: 4, r: 52, b: 4, l: 96};
+  const H = rows.length * rowH + m.t + m.b;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Percent of max levels reached for each upgrade track');
+  const x = d3.scaleLinear([0, 100], [m.l, W - m.r]);
+  const y = d3.scaleBand(rows.map(r => r.label), [m.t, H - m.b]).padding(0.3);
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', x(0)).attr('y', r => y(r.label)).attr('height', y.bandwidth()).attr('width', x(100) - x(0)).attr('rx', 5).style('fill', 'var(--cds-chart-grid)');
+  const tip = document.createElement('div'); tip.className = 'coc-tip'; tip.hidden = true; el.append(tip);
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', x(0)).attr('y', r => y(r.label)).attr('height', y.bandwidth()).attr('width', r => x(r.pct) - x(0)).attr('rx', 5)
+    .style('fill', r => C.grad(r.pct))
+    .on('pointerenter pointermove', (ev, r) => { tip.hidden = false; tip.textContent = `${r.label}: ${C.fmt(r.levels)} of ${C.fmt(r.max)} levels · ${r.maxed}/${r.count} maxed`; const [px, py] = d3.pointer(ev, el); tip.style.left = Math.min(px + 12, W - 220) + 'px'; tip.style.top = (py - 34) + 'px'; })
+    .on('pointerleave', () => { tip.hidden = true; });
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', m.l - 8).attr('y', r => y(r.label) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(r => r.label);
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', W - m.r + 6).attr('y', r => y(r.label) + y.bandwidth() / 2).attr('dy', '0.35em').style('fill', 'var(--color-fg)').style('font-weight', '600').text(r => r.pct + '%');
+});
+
+dash.draw('trend', (el) => {
+  el.replaceChildren();
+  const d = dash.data('history');
+  if (d.status === 'error') { el.textContent = 'Could not load.'; return; }
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const tracks = [['hero', 'Heroes'], ['equipment', 'Equipment'], ['troop', 'Troops'], ['spell', 'Spells'], ['pet', 'Pets'], ['siege', 'Siege']];
+  const pts = d.data.map(r => ({t: new Date(r.at), ...Object.fromEntries(tracks.map(([c]) => [c, r[c + 'Max'] ? r[c + 'Levels'] / r[c + 'Max'] * 100 : 0]))})).sort((a, b) => a.t - b.t);
+  if (pts.length < 2) {
+    const p = document.createElement('p'); p.className = 'coc-empty'; p.textContent = 'One snapshot so far, taken ' + d3.timeFormat('%-d %b %H:%M')(pts[0].t) + '. The trend lines start after the next scheduled update (9:00 and 19:00).'; el.append(p);
+  }
+  const W = el.clientWidth || 320, H = 240, m = {t: 10, r: 80, b: 26, l: 36};
+  const x = d3.scaleTime(d3.extent(pts, p => p.t), [m.l, W - m.r]);
+  if (pts.length < 2) x.domain([d3.timeHour.offset(pts[0].t, -12), d3.timeHour.offset(pts[0].t, 12)]);
+  const y = d3.scaleLinear([0, 100], [H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Percent maxed per track over time');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110)))).call(g => g.select('.domain').style('stroke', 'var(--cds-chart-axis)')).call(g => g.selectAll('line').style('stroke', 'var(--cds-chart-axis)'));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(v => v + '%').tickSize(-(W - m.l - m.r))).call(g => g.select('.domain').remove()).call(g => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+  const last = pts[pts.length - 1];
+  const labs = tracks.map(([c, label], i) => ({label, col: dash.colors[i % dash.colors.length], y: y(last[c])})).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labs.length; i++) labs[i].y = Math.max(labs[i].y, labs[i - 1].y + 14);
+  const over = labs[labs.length - 1].y - (H - m.b);
+  if (over > 0) labs.forEach(l => { l.y -= over; });
+  tracks.forEach(([c], i) => {
+    const col = dash.colors[i % dash.colors.length];
+    svg.append('path').datum(pts).attr('fill', 'none').style('stroke', col).attr('stroke-width', 2).attr('d', d3.line(p => x(p.t), p => y(p[c])));
+    svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', p => x(p.t)).attr('cy', p => y(p[c])).attr('r', 3.5).style('fill', col);
+  });
+  svg.append('g').selectAll('text').data(labs).join('text').attr('x', x(last.t) + 8).attr('y', l => l.y).attr('dy', '0.35em').style('fill', l => l.col).style('font-weight', '600').text(l => l.label);
+  const tip = document.createElement('div'); tip.className = 'coc-tip'; tip.hidden = true; el.append(tip);
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', (ev) => { const [px] = d3.pointer(ev); const t = x.invert(px); const p = pts.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a);
+      tip.hidden = false; tip.textContent = d3.timeFormat('%-d %b %H:%M')(p.t) + ' · ' + tracks.map(([c, l]) => l + ' ' + p[c].toFixed(1) + '%').join(' · ');
+      const [ex, ey] = d3.pointer(ev, el); tip.style.left = Math.max(0, Math.min(ex + 12, W - 300)) + 'px'; tip.style.top = (ey - 40) + 'px'; })
+    .on('pointerleave', () => { tip.hidden = true; });
+});
+
+}
+</script>
+
+<script>
+{
+// Forecast, item table, achievements.
+const C = window.coc;
+dash.draw('fc', (tb) => {
+  tb.replaceChildren();
+  const d = dash.data('forecast');
+  if (d.status === 'error') { const td = tb.insertRow().insertCell(); td.colSpan = 5; td.textContent = 'Could not load history.'; return; }
+  if (d.status !== 'ok' || !d.data) return;
+  for (const r of d.data) {
+    const tr = tb.insertRow(); tr.dataset.key = r.category;
+    tr.insertCell().textContent = r.label;
+    const a = tr.insertCell(); a.className = 'num'; a.textContent = C.fmt(r.remaining);
+    const b = tr.insertCell(); b.className = 'num'; b.textContent = r.perDay == null ? 'not enough history' : r.perDay;
+    const c = tr.insertCell(); c.className = 'num'; c.textContent = r.etaDays == null ? '—' : C.fmt(r.etaDays);
+    tr.insertCell().textContent = r.etaDate ? d3.utcFormat('%-d %b %Y')(new Date(r.etaDate)) : (r.perDay === 0 ? 'no progress yet' : '—');
+  }
+});
+
+const sel = document.getElementById('cat-filter');
+if (sel) sel.addEventListener('change', () => dash.draw('units'));
+const label = {hero: 'Hero', equipment: 'Equipment', troop: 'Troop', spell: 'Spell', pet: 'Pet', siege: 'Siege', builder: 'Builder Base', super: 'Super troop'};
+dash.draw('units', (tb) => {
+  tb.replaceChildren();
+  const d = dash.data('units');
+  if (d.status === 'error') { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.textContent = 'Could not load.'; return; }
+  if (d.status !== 'ok') return;
+  const f = document.getElementById('cat-filter'); const want = f ? f.value : '';
+  const rows = d.data.filter(u => !want || u.category === want).sort((a, b) => (a.level / a.maxLevel) - (b.level / b.maxLevel) || a.name.localeCompare(b.name));
+  for (const u of rows) {
+    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(u.key);
+    const n = tr.insertCell(); n.textContent = u.name;
+    tr.insertCell().textContent = label[u.category] || u.category;
+    const a = tr.insertCell(); a.className = 'num'; a.textContent = u.level;
+    const m = tr.insertCell(); m.className = 'num'; m.textContent = u.maxLevel;
+    const p = u.level / u.maxLevel * 100;
+    const bar = document.createElement('div'); bar.className = 'coc-bar'; const i = document.createElement('i'); i.style.width = p + '%'; i.style.background = C.grad(p); bar.append(i); tr.insertCell().append(bar);
+    tr.insertCell().textContent = u.equippedOn || '';
+  }
+});
+
+dash.draw('ach', (tb) => {
+  tb.replaceChildren();
+  const d = dash.data('achNear');
+  if (d.status === 'error') { const td = tb.insertRow().insertCell(); td.colSpan = 5; td.textContent = 'Could not load.'; return; }
+  if (d.status !== 'ok' || !d.data) return;
+  for (const r of d.data) {
+    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.name);
+    const n = tr.insertCell(); n.textContent = r.name; n.style.fontWeight = '500';
+    const g = tr.insertCell(); g.className = 'coc-why'; g.textContent = r.info;
+    const a = tr.insertCell(); a.className = 'num'; a.textContent = C.fmt(r.value);
+    const t = tr.insertCell(); t.className = 'num'; t.textContent = C.fmt(r.target);
+    const c = tr.insertCell(); const w = document.createElement('div'); w.style.cssText = 'display:flex;align-items:center;gap:8px';
+    const bar = document.createElement('div'); bar.className = 'coc-bar'; bar.style.flex = '1'; const i = document.createElement('i'); i.style.width = r.pct + '%'; i.style.background = C.grad(r.pct); bar.append(i);
+    const s = document.createElement('span'); s.textContent = r.pct + '%'; s.style.minWidth = '3.5em'; s.style.textAlign = 'right';
+    w.append(bar, s); c.append(w);
+  }
+});
+
+}
+</script>
+<script>
+dash._redraw();
+dash._load();
+let coc_t; addEventListener('resize', () => { clearTimeout(coc_t); coc_t = setTimeout(dash._redraw, 150); });
+</script>
+</body>
+</html>

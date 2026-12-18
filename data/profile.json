@@ -1,0 +1,28 @@
+{
+ "rows": [
+  {
+   "tag": "#LVVG028Q",
+   "name": "Kungen_Emil",
+   "townHallLevel": 19,
+   "expLevel": 206,
+   "trophies": 546,
+   "bestTrophies": 3202,
+   "warStars": 858,
+   "attackWins": 0,
+   "defenseWins": 0,
+   "builderHallLevel": 10,
+   "builderBaseTrophies": 3015,
+   "bestBuilderBaseTrophies": 3181,
+   "role": "admin",
+   "warPreference": "in",
+   "donations": 2250,
+   "donationsReceived": 806,
+   "clanCapitalContributions": 414847,
+   "clanName": "FLYING DUTCHMAN",
+   "clanLevel": 24,
+   "league": "Electro League 32",
+   "builderLeague": "Iron League I",
+   "fetchedAt": "2026-12-18T13:42:56Z"
+  }
+ ]
+}

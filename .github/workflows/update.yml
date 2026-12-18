@@ -1,0 +1,46 @@
+name: Update Clash of Clans data
+
+on:
+  schedule:
+    # GitHub cron is in UTC. 08:07 and 18:07 UTC = 09:07 and 19:07 in Rome in winter
+    # (one hour later in summer). GitHub can start scheduled runs a bit late.
+    - cron: "7 8,18 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coc-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch player from the Clash of Clans API (via RoyaleAPI proxy)
+        env:
+          COC_API_KEY: ${{ secrets.COC_API_KEY }}
+          PLAYER_TAG: ${{ vars.PLAYER_TAG || '#LVVG028Q' }}
+          API_BASE: ${{ vars.COC_API_BASE || 'https://cocproxy.royaleapi.dev/v1' }}
+        run: |
+          if [ -z "$COC_API_KEY" ]; then echo "::error::Add the COC_API_KEY repository secret"; exit 1; fi
+          TAG_ENC=$(python3 -c "import urllib.parse,os;print(urllib.parse.quote(os.environ['PLAYER_TAG'], safe=''))")
+          code=$(curl -sS -o raw.json -w '%{http_code}' -H "Authorization: Bearer $COC_API_KEY" "$API_BASE/players/$TAG_ENC")
+          if [ "$code" != "200" ]; then
+            echo "::error::API returned HTTP $code"; cat raw.json; exit 1
+          fi
+
+      - name: Rebuild data files
+        run: python3 scripts/build_coc.py raw.json data
+
+      - name: Commit if anything changed
+        run: |
+          rm -f raw.json
+          git config user.name "coc-dashboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Update CoC data $(date -u +'%Y-%m-%d %H:%M UTC')" || echo "No changes"
+          git push

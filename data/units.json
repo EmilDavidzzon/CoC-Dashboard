@@ -1,0 +1,1255 @@
+{
+ "rows": [
+  {
+   "name": "Barbarian",
+   "category": "troop",
+   "village": "home",
+   "level": 14,
+   "maxLevel": 14,
+   "equippedOn": "",
+   "key": "Barbarian"
+  },
+  {
+   "name": "Archer",
+   "category": "troop",
+   "village": "home",
+   "level": 15,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "Archer"
+  },
+  {
+   "name": "Goblin",
+   "category": "troop",
+   "village": "home",
+   "level": 8,
+   "maxLevel": 11,
+   "equippedOn": "",
+   "key": "Goblin"
+  },
+  {
+   "name": "Giant",
+   "category": "troop",
+   "village": "home",
+   "level": 10,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "Giant"
+  },
+  {
+   "name": "Wall Breaker",
+   "category": "troop",
+   "village": "home",
+   "level": 9,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "Wall Breaker"
+  },
+  {
+   "name": "Balloon",
+   "category": "troop",
+   "village": "home",
+   "level": 9,
+   "maxLevel": 14,
+   "equippedOn": "",
+   "key": "Balloon"
+  },
+  {
+   "name": "Wizard",
+   "category": "troop",
+   "village": "home",
+   "level": 11,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "Wizard"
+  },
+  {
+   "name": "Healer",
+   "category": "troop",
+   "village": "home",
+   "level": 11,
+   "maxLevel": 12,
+   "equippedOn": "",
+   "key": "Healer"
+  },
+  {
+   "name": "Dragon",
+   "category": "troop",
+   "village": "home",
+   "level": 13,
+   "maxLevel": 14,
+   "equippedOn": "",
+   "key": "Dragon"
+  },
+  {
+   "name": "P.E.K.K.A",
+   "category": "troop",
+   "village": "home",
+   "level": 9,
+   "maxLevel": 14,
+   "equippedOn": "",
+   "key": "P.E.K.K.A"
+  },
+  {
+   "name": "Minion",
+   "category": "troop",
+   "village": "home",
+   "level": 12,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "Minion"
+  },
+  {
+   "name": "Hog Rider",
+   "category": "troop",
+   "village": "home",
+   "level": 10,
+   "maxLevel": 16,
+   "equippedOn": "",
+   "key": "Hog Rider"
+  },
+  {
+   "name": "Valkyrie",
+   "category": "troop",
+   "village": "home",
+   "level": 13,
+   "maxLevel": 13,
+   "equippedOn": "",
+   "key": "Valkyrie"
+  },
+  {
+   "name": "Golem",
+   "category": "troop",
+   "village": "home",
+   "level": 10,
+   "maxLevel": 16,
+   "equippedOn": "",
+   "key": "Golem"
+  },
+  {
+   "name": "Witch",
+   "category": "troop",
+   "village": "home",
+   "level": 5,
+   "maxLevel": 9,
+   "equippedOn": "",
+   "key": "Witch"
+  },
+  {
+   "name": "Lava Hound",
+   "category": "troop",
+   "village": "home",
+   "level": 7,
+   "maxLevel": 9,
+   "equippedOn": "",
+   "key": "Lava Hound"
+  },
+  {
+   "name": "Bowler",
+   "category": "troop",
+   "village": "home",
+   "level": 7,
+   "maxLevel": 11,
+   "equippedOn": "",
+   "key": "Bowler"
+  },
+  {
+   "name": "Baby Dragon",
+   "category": "troop",
+   "village": "home",
+   "level": 8,
+   "maxLevel": 13,
+   "equippedOn": "",
+   "key": "Baby Dragon"
+  },
+  {
+   "name": "Miner",
+   "category": "troop",
+   "village": "home",
+   "level": 7,
+   "maxLevel": 13,
+   "equippedOn": "",
+   "key": "Miner"
+  },
+  {
+   "name": "Super Barbarian",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 10,
+   "equippedOn": "",
+   "key": "Super Barbarian"
+  },
+  {
+   "name": "Super Archer",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 11,
+   "equippedOn": "",
+   "key": "Super Archer"
+  },
+  {
+   "name": "Super Wall Breaker",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 11,
+   "equippedOn": "",
+   "key": "Super Wall Breaker"
+  },
+  {
+   "name": "Super Giant",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 11,
+   "equippedOn": "",
+   "key": "Super Giant"
+  },
+  {
+   "name": "Raged Barbarian",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 12,
+   "maxLevel": 20,
+   "equippedOn": "",
+   "key": "Raged Barbarian (BB)"
+  },
+  {
+   "name": "Sneaky Archer",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 14,
+   "maxLevel": 20,
+   "equippedOn": "",
+   "key": "Sneaky Archer (BB)"
+  },
+  {
+   "name": "Beta Minion",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 20,
+   "maxLevel": 20,
+   "equippedOn": "",
+   "key": "Beta Minion (BB)"
+  },
+  {
+   "name": "Boxer Giant",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 14,
+   "maxLevel": 20,
+   "equippedOn": "",
+   "key": "Boxer Giant (BB)"
+  },
+  {
+   "name": "Bomber",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 20,
+   "maxLevel": 20,
+   "equippedOn": "",
+   "key": "Bomber (BB)"
+  },
+  {
+   "name": "Power P.E.K.K.A",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 20,
+   "maxLevel": 20,
+   "equippedOn": "",
+   "key": "Power P.E.K.K.A (BB)"
+  },
+  {
+   "name": "Cannon Cart",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 20,
+   "maxLevel": 20,
+   "equippedOn": "",
+   "key": "Cannon Cart (BB)"
+  },
+  {
+   "name": "Drop Ship",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 11,
+   "maxLevel": 20,
+   "equippedOn": "",
+   "key": "Drop Ship (BB)"
+  },
+  {
+   "name": "Baby Dragon",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 14,
+   "maxLevel": 20,
+   "equippedOn": "",
+   "key": "Baby Dragon (BB)"
+  },
+  {
+   "name": "Night Witch",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 12,
+   "maxLevel": 20,
+   "equippedOn": "",
+   "key": "Night Witch (BB)"
+  },
+  {
+   "name": "Wall Wrecker",
+   "category": "siege",
+   "village": "home",
+   "level": 4,
+   "maxLevel": 6,
+   "equippedOn": "",
+   "key": "Wall Wrecker"
+  },
+  {
+   "name": "Battle Blimp",
+   "category": "siege",
+   "village": "home",
+   "level": 3,
+   "maxLevel": 6,
+   "equippedOn": "",
+   "key": "Battle Blimp"
+  },
+  {
+   "name": "Yeti",
+   "category": "troop",
+   "village": "home",
+   "level": 3,
+   "maxLevel": 9,
+   "equippedOn": "",
+   "key": "Yeti"
+  },
+  {
+   "name": "Sneaky Goblin",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 7,
+   "equippedOn": "",
+   "key": "Sneaky Goblin"
+  },
+  {
+   "name": "Super Miner",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 13,
+   "equippedOn": "",
+   "key": "Super Miner"
+  },
+  {
+   "name": "Rocket Balloon",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 10,
+   "equippedOn": "",
+   "key": "Rocket Balloon"
+  },
+  {
+   "name": "Ice Golem",
+   "category": "troop",
+   "village": "home",
+   "level": 7,
+   "maxLevel": 9,
+   "equippedOn": "",
+   "key": "Ice Golem"
+  },
+  {
+   "name": "Electro Dragon",
+   "category": "troop",
+   "village": "home",
+   "level": 9,
+   "maxLevel": 10,
+   "equippedOn": "",
+   "key": "Electro Dragon"
+  },
+  {
+   "name": "Stone Slammer",
+   "category": "siege",
+   "village": "home",
+   "level": 3,
+   "maxLevel": 6,
+   "equippedOn": "",
+   "key": "Stone Slammer"
+  },
+  {
+   "name": "Inferno Dragon",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 13,
+   "equippedOn": "",
+   "key": "Inferno Dragon"
+  },
+  {
+   "name": "Super Valkyrie",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 13,
+   "equippedOn": "",
+   "key": "Super Valkyrie"
+  },
+  {
+   "name": "Dragon Rider",
+   "category": "troop",
+   "village": "home",
+   "level": 6,
+   "maxLevel": 7,
+   "equippedOn": "",
+   "key": "Dragon Rider"
+  },
+  {
+   "name": "Super Witch",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 9,
+   "equippedOn": "",
+   "key": "Super Witch"
+  },
+  {
+   "name": "Hog Glider",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 20,
+   "maxLevel": 20,
+   "equippedOn": "",
+   "key": "Hog Glider (BB)"
+  },
+  {
+   "name": "Siege Barracks",
+   "category": "siege",
+   "village": "home",
+   "level": 2,
+   "maxLevel": 6,
+   "equippedOn": "",
+   "key": "Siege Barracks"
+  },
+  {
+   "name": "Ice Hound",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 9,
+   "equippedOn": "",
+   "key": "Ice Hound"
+  },
+  {
+   "name": "Super Bowler",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 11,
+   "equippedOn": "",
+   "key": "Super Bowler"
+  },
+  {
+   "name": "Super Dragon",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 12,
+   "equippedOn": "",
+   "key": "Super Dragon"
+  },
+  {
+   "name": "Headhunter",
+   "category": "troop",
+   "village": "home",
+   "level": 4,
+   "maxLevel": 5,
+   "equippedOn": "",
+   "key": "Headhunter"
+  },
+  {
+   "name": "Super Wizard",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 11,
+   "equippedOn": "",
+   "key": "Super Wizard"
+  },
+  {
+   "name": "Super Minion",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 12,
+   "equippedOn": "",
+   "key": "Super Minion"
+  },
+  {
+   "name": "Log Launcher",
+   "category": "siege",
+   "village": "home",
+   "level": 4,
+   "maxLevel": 6,
+   "equippedOn": "",
+   "key": "Log Launcher"
+  },
+  {
+   "name": "Flame Flinger",
+   "category": "siege",
+   "village": "home",
+   "level": 5,
+   "maxLevel": 6,
+   "equippedOn": "",
+   "key": "Flame Flinger"
+  },
+  {
+   "name": "Electro Titan",
+   "category": "troop",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 6,
+   "equippedOn": "",
+   "key": "Electro Titan"
+  },
+  {
+   "name": "Apprentice Warden",
+   "category": "troop",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 4,
+   "equippedOn": "",
+   "key": "Apprentice Warden"
+  },
+  {
+   "name": "Super Hog Rider",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 13,
+   "equippedOn": "",
+   "key": "Super Hog Rider"
+  },
+  {
+   "name": "Electrofire Wizard",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 1,
+   "maxLevel": 20,
+   "equippedOn": "",
+   "key": "Electrofire Wizard (BB)"
+  },
+  {
+   "name": "Root Rider",
+   "category": "troop",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 5,
+   "equippedOn": "",
+   "key": "Root Rider"
+  },
+  {
+   "name": "Druid",
+   "category": "troop",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 7,
+   "equippedOn": "",
+   "key": "Druid"
+  },
+  {
+   "name": "Thrower",
+   "category": "troop",
+   "village": "home",
+   "level": 4,
+   "maxLevel": 5,
+   "equippedOn": "",
+   "key": "Thrower"
+  },
+  {
+   "name": "Super Yeti",
+   "category": "super",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 9,
+   "equippedOn": "",
+   "key": "Super Yeti"
+  },
+  {
+   "name": "Furnace",
+   "category": "troop",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 4,
+   "equippedOn": "",
+   "key": "Furnace"
+  },
+  {
+   "name": "Meteor Golem",
+   "category": "troop",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 4,
+   "equippedOn": "",
+   "key": "Meteor Golem"
+  },
+  {
+   "name": "Barch Squad",
+   "category": "troop",
+   "village": "home",
+   "level": 2,
+   "maxLevel": 3,
+   "equippedOn": "",
+   "key": "Barch Squad"
+  },
+  {
+   "name": "Giant Wizard Squad",
+   "category": "troop",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 3,
+   "equippedOn": "",
+   "key": "Giant Wizard Squad"
+  },
+  {
+   "name": "L.A.S.S.I",
+   "category": "pet",
+   "village": "home",
+   "level": 3,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "L.A.S.S.I"
+  },
+  {
+   "name": "Mighty Yak",
+   "category": "pet",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "Mighty Yak"
+  },
+  {
+   "name": "Electro Owl",
+   "category": "pet",
+   "village": "home",
+   "level": 4,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "Electro Owl"
+  },
+  {
+   "name": "Unicorn",
+   "category": "pet",
+   "village": "home",
+   "level": 15,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "Unicorn"
+  },
+  {
+   "name": "Phoenix",
+   "category": "pet",
+   "village": "home",
+   "level": 6,
+   "maxLevel": 10,
+   "equippedOn": "",
+   "key": "Phoenix"
+  },
+  {
+   "name": "Poison Lizard",
+   "category": "pet",
+   "village": "home",
+   "level": 6,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "Poison Lizard"
+  },
+  {
+   "name": "Diggy",
+   "category": "pet",
+   "village": "home",
+   "level": 8,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "Diggy"
+  },
+  {
+   "name": "Frosty",
+   "category": "pet",
+   "village": "home",
+   "level": 6,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "Frosty"
+  },
+  {
+   "name": "Spirit Fox",
+   "category": "pet",
+   "village": "home",
+   "level": 10,
+   "maxLevel": 10,
+   "equippedOn": "",
+   "key": "Spirit Fox"
+  },
+  {
+   "name": "Angry Jelly",
+   "category": "pet",
+   "village": "home",
+   "level": 3,
+   "maxLevel": 15,
+   "equippedOn": "",
+   "key": "Angry Jelly"
+  },
+  {
+   "name": "Sneezy",
+   "category": "pet",
+   "village": "home",
+   "level": 4,
+   "maxLevel": 10,
+   "equippedOn": "",
+   "key": "Sneezy"
+  },
+  {
+   "name": "Greedy Raven",
+   "category": "pet",
+   "village": "home",
+   "level": 5,
+   "maxLevel": 10,
+   "equippedOn": "",
+   "key": "Greedy Raven"
+  },
+  {
+   "name": "Lightning Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 9,
+   "maxLevel": 14,
+   "equippedOn": "",
+   "key": "Lightning Spell"
+  },
+  {
+   "name": "Healing Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 8,
+   "maxLevel": 13,
+   "equippedOn": "",
+   "key": "Healing Spell"
+  },
+  {
+   "name": "Rage Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 6,
+   "maxLevel": 7,
+   "equippedOn": "",
+   "key": "Rage Spell"
+  },
+  {
+   "name": "Jump Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 4,
+   "maxLevel": 5,
+   "equippedOn": "",
+   "key": "Jump Spell"
+  },
+  {
+   "name": "Freeze Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 7,
+   "maxLevel": 8,
+   "equippedOn": "",
+   "key": "Freeze Spell"
+  },
+  {
+   "name": "Poison Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 12,
+   "maxLevel": 13,
+   "equippedOn": "",
+   "key": "Poison Spell"
+  },
+  {
+   "name": "Earthquake Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 8,
+   "maxLevel": 8,
+   "equippedOn": "",
+   "key": "Earthquake Spell"
+  },
+  {
+   "name": "Haste Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 5,
+   "maxLevel": 8,
+   "equippedOn": "",
+   "key": "Haste Spell"
+  },
+  {
+   "name": "Clone Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 5,
+   "maxLevel": 9,
+   "equippedOn": "",
+   "key": "Clone Spell"
+  },
+  {
+   "name": "Skeleton Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 6,
+   "maxLevel": 8,
+   "equippedOn": "",
+   "key": "Skeleton Spell"
+  },
+  {
+   "name": "Bat Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 5,
+   "maxLevel": 9,
+   "equippedOn": "",
+   "key": "Bat Spell"
+  },
+  {
+   "name": "Invisibility Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 3,
+   "maxLevel": 4,
+   "equippedOn": "",
+   "key": "Invisibility Spell"
+  },
+  {
+   "name": "Recall Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 7,
+   "equippedOn": "",
+   "key": "Recall Spell"
+  },
+  {
+   "name": "Overgrowth Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 5,
+   "maxLevel": 5,
+   "equippedOn": "",
+   "key": "Overgrowth Spell"
+  },
+  {
+   "name": "Revive Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 5,
+   "equippedOn": "",
+   "key": "Revive Spell"
+  },
+  {
+   "name": "Ice Block Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 2,
+   "maxLevel": 6,
+   "equippedOn": "",
+   "key": "Ice Block Spell"
+  },
+  {
+   "name": "Totem Spell",
+   "category": "spell",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 5,
+   "equippedOn": "",
+   "key": "Totem Spell"
+  },
+  {
+   "name": "Barbarian King",
+   "category": "hero",
+   "village": "home",
+   "level": 83,
+   "maxLevel": 115,
+   "equippedOn": "",
+   "key": "Barbarian King"
+  },
+  {
+   "name": "Archer Queen",
+   "category": "hero",
+   "village": "home",
+   "level": 83,
+   "maxLevel": 115,
+   "equippedOn": "",
+   "key": "Archer Queen"
+  },
+  {
+   "name": "Grand Warden",
+   "category": "hero",
+   "village": "home",
+   "level": 65,
+   "maxLevel": 90,
+   "equippedOn": "",
+   "key": "Grand Warden"
+  },
+  {
+   "name": "Battle Machine",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 35,
+   "maxLevel": 35,
+   "equippedOn": "",
+   "key": "Battle Machine (BB)"
+  },
+  {
+   "name": "Royal Champion",
+   "category": "hero",
+   "village": "home",
+   "level": 44,
+   "maxLevel": 60,
+   "equippedOn": "",
+   "key": "Royal Champion"
+  },
+  {
+   "name": "Battle Copter",
+   "category": "builder",
+   "village": "builderBase",
+   "level": 24,
+   "maxLevel": 35,
+   "equippedOn": "",
+   "key": "Battle Copter (BB)"
+  },
+  {
+   "name": "Minion Prince",
+   "category": "hero",
+   "village": "home",
+   "level": 61,
+   "maxLevel": 100,
+   "equippedOn": "",
+   "key": "Minion Prince"
+  },
+  {
+   "name": "Dragon Duke",
+   "category": "hero",
+   "village": "home",
+   "level": 14,
+   "maxLevel": 30,
+   "equippedOn": "",
+   "key": "Dragon Duke"
+  },
+  {
+   "name": "Giant Gauntlet",
+   "category": "equipment",
+   "village": "home",
+   "level": 20,
+   "maxLevel": 27,
+   "equippedOn": "",
+   "key": "Giant Gauntlet"
+  },
+  {
+   "name": "Rocket Spear",
+   "category": "equipment",
+   "village": "home",
+   "level": 23,
+   "maxLevel": 27,
+   "equippedOn": "Royal Champion",
+   "key": "Rocket Spear"
+  },
+  {
+   "name": "Spiky Ball",
+   "category": "equipment",
+   "village": "home",
+   "level": 24,
+   "maxLevel": 27,
+   "equippedOn": "Barbarian King",
+   "key": "Spiky Ball"
+  },
+  {
+   "name": "Frozen Arrow",
+   "category": "equipment",
+   "village": "home",
+   "level": 12,
+   "maxLevel": 27,
+   "equippedOn": "",
+   "key": "Frozen Arrow"
+  },
+  {
+   "name": "Fireball",
+   "category": "equipment",
+   "village": "home",
+   "level": 20,
+   "maxLevel": 27,
+   "equippedOn": "",
+   "key": "Fireball"
+  },
+  {
+   "name": "Dark Crown",
+   "category": "equipment",
+   "village": "home",
+   "level": 17,
+   "maxLevel": 27,
+   "equippedOn": "",
+   "key": "Dark Crown"
+  },
+  {
+   "name": "Magic Mirror",
+   "category": "equipment",
+   "village": "home",
+   "level": 17,
+   "maxLevel": 27,
+   "equippedOn": "",
+   "key": "Magic Mirror"
+  },
+  {
+   "name": "Electro Boots",
+   "category": "equipment",
+   "village": "home",
+   "level": 23,
+   "maxLevel": 27,
+   "equippedOn": "Royal Champion",
+   "key": "Electro Boots"
+  },
+  {
+   "name": "Meteor Staff",
+   "category": "equipment",
+   "village": "home",
+   "level": 24,
+   "maxLevel": 27,
+   "equippedOn": "Minion Prince",
+   "key": "Meteor Staff"
+  },
+  {
+   "name": "Rocket Backpack",
+   "category": "equipment",
+   "village": "home",
+   "level": 24,
+   "maxLevel": 27,
+   "equippedOn": "Dragon Duke",
+   "key": "Rocket Backpack"
+  },
+  {
+   "name": "Revenge Deck",
+   "category": "equipment",
+   "village": "home",
+   "level": 24,
+   "maxLevel": 27,
+   "equippedOn": "Dragon Duke",
+   "key": "Revenge Deck"
+  },
+  {
+   "name": "Blizzard Axe",
+   "category": "equipment",
+   "village": "home",
+   "level": 20,
+   "maxLevel": 33,
+   "equippedOn": "Barbarian King",
+   "key": "Blizzard Axe"
+  },
+  {
+   "name": "Barbarian Puppet",
+   "category": "equipment",
+   "village": "home",
+   "level": 10,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Barbarian Puppet"
+  },
+  {
+   "name": "Rage Vial",
+   "category": "equipment",
+   "village": "home",
+   "level": 10,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Rage Vial"
+  },
+  {
+   "name": "Archer Puppet",
+   "category": "equipment",
+   "village": "home",
+   "level": 11,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Archer Puppet"
+  },
+  {
+   "name": "Invisibility Vial",
+   "category": "equipment",
+   "village": "home",
+   "level": 11,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Invisibility Vial"
+  },
+  {
+   "name": "Eternal Tome",
+   "category": "equipment",
+   "village": "home",
+   "level": 18,
+   "maxLevel": 18,
+   "equippedOn": "Grand Warden",
+   "key": "Eternal Tome"
+  },
+  {
+   "name": "Life Gem",
+   "category": "equipment",
+   "village": "home",
+   "level": 11,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Life Gem"
+  },
+  {
+   "name": "Seeking Shield",
+   "category": "equipment",
+   "village": "home",
+   "level": 5,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Seeking Shield"
+  },
+  {
+   "name": "Royal Gem",
+   "category": "equipment",
+   "village": "home",
+   "level": 2,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Royal Gem"
+  },
+  {
+   "name": "Earthquake Boots",
+   "category": "equipment",
+   "village": "home",
+   "level": 18,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Earthquake Boots"
+  },
+  {
+   "name": "Hog Rider Puppet",
+   "category": "equipment",
+   "village": "home",
+   "level": 5,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Hog Rider Puppet"
+  },
+  {
+   "name": "Giant Arrow",
+   "category": "equipment",
+   "village": "home",
+   "level": 18,
+   "maxLevel": 18,
+   "equippedOn": "Archer Queen",
+   "key": "Giant Arrow"
+  },
+  {
+   "name": "Healer Puppet",
+   "category": "equipment",
+   "village": "home",
+   "level": 18,
+   "maxLevel": 18,
+   "equippedOn": "Archer Queen",
+   "key": "Healer Puppet"
+  },
+  {
+   "name": "Rage Gem",
+   "category": "equipment",
+   "village": "home",
+   "level": 18,
+   "maxLevel": 18,
+   "equippedOn": "Grand Warden",
+   "key": "Rage Gem"
+  },
+  {
+   "name": "Healing Tome",
+   "category": "equipment",
+   "village": "home",
+   "level": 13,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Healing Tome"
+  },
+  {
+   "name": "Dark Orb",
+   "category": "equipment",
+   "village": "home",
+   "level": 18,
+   "maxLevel": 18,
+   "equippedOn": "Minion Prince",
+   "key": "Dark Orb"
+  },
+  {
+   "name": "Fire Heart",
+   "category": "equipment",
+   "village": "home",
+   "level": 8,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Fire Heart"
+  },
+  {
+   "name": "Flame Blower",
+   "category": "equipment",
+   "village": "home",
+   "level": 5,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Flame Blower"
+  },
+  {
+   "name": "Vampstache",
+   "category": "equipment",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Vampstache"
+  },
+  {
+   "name": "Haste Vial",
+   "category": "equipment",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Haste Vial"
+  },
+  {
+   "name": "Henchmen Puppet",
+   "category": "equipment",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Henchmen Puppet"
+  },
+  {
+   "name": "Metal Pants",
+   "category": "equipment",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Metal Pants"
+  },
+  {
+   "name": "Noble Iron",
+   "category": "equipment",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 18,
+   "equippedOn": "",
+   "key": "Noble Iron"
+  }
+ ]
+}

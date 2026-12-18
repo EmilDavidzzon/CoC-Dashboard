@@ -1,0 +1,420 @@
+{
+ "rows": [
+  {
+   "name": "Bigger Coffers",
+   "info": "Upgrade a Gold Storage to level 10",
+   "village": "home",
+   "stars": 3,
+   "value": 17,
+   "target": 10
+  },
+  {
+   "name": "Get those Goblins!",
+   "info": "Win 150 Stars on the Campaign Map",
+   "village": "home",
+   "stars": 3,
+   "value": 270,
+   "target": 150
+  },
+  {
+   "name": "Bigger & Better",
+   "info": "Upgrade Town Hall to level 8",
+   "village": "home",
+   "stars": 3,
+   "value": 19,
+   "target": 8
+  },
+  {
+   "name": "Nice and Tidy",
+   "info": "Remove 500 obstacles (trees, rocks, bushes)",
+   "village": "home",
+   "stars": 3,
+   "value": 3986,
+   "target": 500
+  },
+  {
+   "name": "Discover New Troops",
+   "info": "Unlock Dragon in the Barracks",
+   "village": "home",
+   "stars": 3,
+   "value": 1,
+   "target": 1
+  },
+  {
+   "name": "Gold Grab",
+   "info": "Steal 100000000 Gold",
+   "village": "home",
+   "stars": 3,
+   "value": 2000000000,
+   "target": 100000000
+  },
+  {
+   "name": "Elixir Escapade",
+   "info": "Steal 100000000 elixir",
+   "village": "home",
+   "stars": 3,
+   "value": 2000000000,
+   "target": 100000000
+  },
+  {
+   "name": "Sweet Victory!",
+   "info": "Achieve a total of 1250 trophies in Multiplayer battles",
+   "village": "home",
+   "stars": 3,
+   "value": 3202,
+   "target": 1250
+  },
+  {
+   "name": "Empire Builder",
+   "info": "Upgrade Clan Castle to level 4",
+   "village": "home",
+   "stars": 3,
+   "value": 15,
+   "target": 4
+  },
+  {
+   "name": "Wall Buster",
+   "info": "Destroy 2000 Walls in Multiplayer battles",
+   "village": "home",
+   "stars": 3,
+   "value": 76090,
+   "target": 2000
+  },
+  {
+   "name": "Humiliator",
+   "info": "Destroy 2000 Town Halls in Multiplayer battles",
+   "village": "home",
+   "stars": 3,
+   "value": 4347,
+   "target": 2000
+  },
+  {
+   "name": "Union Buster",
+   "info": "Destroy 2500 Builder's Huts in Multiplayer battles",
+   "village": "home",
+   "stars": 3,
+   "value": 16470,
+   "target": 2500
+  },
+  {
+   "name": "Conqueror",
+   "info": "Win 5000 Multiplayer battles",
+   "village": "home",
+   "stars": 3,
+   "value": 5688,
+   "target": 5000
+  },
+  {
+   "name": "Unbreakable",
+   "info": "Successfully defend against 500 attacks",
+   "village": "home",
+   "stars": 3,
+   "value": 2013,
+   "target": 500
+  },
+  {
+   "name": "Friend in Need",
+   "info": "Donate 25000 capacity worth of reinforcements to Clanmates",
+   "village": "home",
+   "stars": 3,
+   "value": 32829,
+   "target": 25000
+  },
+  {
+   "name": "Mortar Mauler",
+   "info": "Destroy 5000 Mortars in Multiplayer battles",
+   "village": "home",
+   "stars": 3,
+   "value": 13803,
+   "target": 5000
+  },
+  {
+   "name": "Heroic Heist",
+   "info": "Steal 1000000 Dark Elixir",
+   "village": "home",
+   "stars": 3,
+   "value": 32254663,
+   "target": 1000000
+  },
+  {
+   "name": "League All-Star",
+   "info": "Become a Champion!",
+   "village": "home",
+   "stars": 3,
+   "value": 16,
+   "target": 1
+  },
+  {
+   "name": "X-Bow Exterminator",
+   "info": "Destroy 2500 X-Bows in Multiplayer battles",
+   "village": "home",
+   "stars": 3,
+   "value": 9655,
+   "target": 2500
+  },
+  {
+   "name": "Firefighter",
+   "info": "Destroy 5000 Inferno Towers in Multiplayer battles",
+   "village": "home",
+   "stars": 3,
+   "value": 6112,
+   "target": 5000
+  },
+  {
+   "name": "War Hero",
+   "info": "Score 1000 Stars for your clan in Clan War battles",
+   "village": "home",
+   "stars": 2,
+   "value": 858,
+   "target": 1000
+  },
+  {
+   "name": "Clan War Wealth",
+   "info": "Collect 100000000 Gold from the Clan Castle",
+   "village": "home",
+   "stars": 3,
+   "value": 713122616,
+   "target": 100000000
+  },
+  {
+   "name": "Anti-Artillery",
+   "info": "Destroy 2000 Eagle or Inferno Artilleries in Multiplayer battles",
+   "village": "home",
+   "stars": 2,
+   "value": 1401,
+   "target": 2000
+  },
+  {
+   "name": "Sharing is caring",
+   "info": "Donate 2000 Spell storage capacity worth of Spells",
+   "village": "home",
+   "stars": 1,
+   "value": 991,
+   "target": 2000
+  },
+  {
+   "name": "Master Engineering",
+   "info": "Upgrade Builder Hall to level 8",
+   "village": "builderBase",
+   "stars": 3,
+   "value": 10,
+   "target": 8
+  },
+  {
+   "name": "Next Generation Model",
+   "info": "Unlock Power P.E.K.K.A in the Builder Barracks",
+   "village": "builderBase",
+   "stars": 3,
+   "value": 1,
+   "target": 1
+  },
+  {
+   "name": "Un-Build It",
+   "info": "Destroy 2000 Builder Halls in Builder Battles",
+   "village": "builderBase",
+   "stars": 2,
+   "value": 1133,
+   "target": 2000
+  },
+  {
+   "name": "Champion Builder",
+   "info": "Achieve a total of 3000 trophies in Builder Battles",
+   "village": "builderBase",
+   "stars": 3,
+   "value": 3181,
+   "target": 3000
+  },
+  {
+   "name": "High Gear",
+   "info": "Gear Up 3 buildings using the Master Builder",
+   "village": "builderBase",
+   "stars": 3,
+   "value": 3,
+   "target": 3
+  },
+  {
+   "name": "Hidden Treasures",
+   "info": "Rebuild Battle Machine",
+   "village": "builderBase",
+   "stars": 3,
+   "value": 1,
+   "target": 1
+  },
+  {
+   "name": "Games Champion",
+   "info": "Earn 50000 points in Clan Games",
+   "village": "home",
+   "stars": 1,
+   "value": 29600,
+   "target": 50000
+  },
+  {
+   "name": "Dragon Slayer",
+   "info": "Slay the Giant Dragon on the Campaign Map",
+   "village": "home",
+   "stars": 1,
+   "value": 1,
+   "target": 1
+  },
+  {
+   "name": "War League Legend",
+   "info": "Score 250 Stars for your clan in War League battles",
+   "village": "home",
+   "stars": 2,
+   "value": 189,
+   "target": 250
+  },
+  {
+   "name": "Well Seasoned",
+   "info": "Earn 50000 points in Season Challenges",
+   "village": "home",
+   "stars": 3,
+   "value": 79770,
+   "target": 50000
+  },
+  {
+   "name": "Shattered and Scattered",
+   "info": "Destroy 4000 Scattershots in Multiplayer battles",
+   "village": "home",
+   "stars": 2,
+   "value": 3500,
+   "target": 4000
+  },
+  {
+   "name": "Not So Easy This Time",
+   "info": "Destroy 2000 weaponized Town Halls in Multiplayer battles",
+   "village": "home",
+   "stars": 3,
+   "value": 2085,
+   "target": 2000
+  },
+  {
+   "name": "Bust This!",
+   "info": "Destroy 2500 weaponized Builder's Huts in Multiplayer battles",
+   "village": "home",
+   "stars": 3,
+   "value": 8999,
+   "target": 2500
+  },
+  {
+   "name": "Superb Work",
+   "info": "Boost a Super Troop 100 times",
+   "village": "home",
+   "stars": 1,
+   "value": 21,
+   "target": 100
+  },
+  {
+   "name": "Siege Sharer",
+   "info": "Donate 1000 Siege Machines",
+   "village": "home",
+   "stars": 1,
+   "value": 78,
+   "target": 1000
+  },
+  {
+   "name": "Aggressive Capitalism",
+   "info": "Loot 1000000 Capital Gold during Raid attacks",
+   "village": "clanCapital",
+   "stars": 2,
+   "value": 254700,
+   "target": 1000000
+  },
+  {
+   "name": "Most Valuable Clanmate",
+   "info": "Contribute 500000 Capital Gold to upgrades in the Clan Capital",
+   "village": "clanCapital",
+   "stars": 1,
+   "value": 414847,
+   "target": 500000
+  },
+  {
+   "name": "Counterspell",
+   "info": "Destroy 4000 Spell Towers in Multiplayer Battles",
+   "village": "home",
+   "stars": 2,
+   "value": 3092,
+   "target": 4000
+  },
+  {
+   "name": "Monolith Masher",
+   "info": "Destroy 2000 Monoliths in Multiplayer Battles",
+   "village": "home",
+   "stars": 2,
+   "value": 1342,
+   "target": 2000
+  },
+  {
+   "name": "Ungrateful Child",
+   "info": "Defeat M.O.M.M.A on the Campaign Map",
+   "village": "home",
+   "stars": 1,
+   "value": 1,
+   "target": 1
+  },
+  {
+   "name": "Supercharger",
+   "info": "Supercharge buildings 5 times",
+   "village": "home",
+   "stars": 0,
+   "value": 0,
+   "target": 5
+  },
+  {
+   "name": "Multi-Archer Tower Terminator",
+   "info": "Destroy 5000 Multi-Archer Towers in Multiplayer Battles",
+   "village": "home",
+   "stars": 2,
+   "value": 3838,
+   "target": 5000
+  },
+  {
+   "name": "Ricochet Cannon Crusher",
+   "info": "Destroy 5000 Ricochet Cannons in Multiplayer Battles",
+   "village": "home",
+   "stars": 2,
+   "value": 3767,
+   "target": 5000
+  },
+  {
+   "name": "Firespitter Finisher",
+   "info": "Destroy 4000 Firespitters in Multiplayer Battles",
+   "village": "home",
+   "stars": 2,
+   "value": 1991,
+   "target": 4000
+  },
+  {
+   "name": "Multi-Gear Tower Trampler",
+   "info": "Destroy 2000 Multi-Gear Towers in Multiplayer Battles",
+   "village": "home",
+   "stars": 2,
+   "value": 1092,
+   "target": 2000
+  },
+  {
+   "name": "Crafting Connoisseur",
+   "info": "Upgrade Crafted Defenses 5 times",
+   "village": "home",
+   "stars": 0,
+   "value": 1,
+   "target": 5
+  },
+  {
+   "name": "Crafter\u2019s Nightmare",
+   "info": "Destroy 2000 Crafted Defenses in Multiplayer Battles",
+   "village": "home",
+   "stars": 2,
+   "value": 1440,
+   "target": 2000
+  },
+  {
+   "name": "League Follower",
+   "info": "Reach League Wizard 12",
+   "village": "home",
+   "stars": 3,
+   "value": 32,
+   "target": 12
+  }
+ ]
+}
