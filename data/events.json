@@ -7,6 +7,31 @@
    "category": "pet",
    "level": 4,
    "maxLevel": 15
+  },
+  {
+   "at": "2026-12-19T19:47:25Z",
+   "key": "Dragon",
+   "name": "Dragon",
+   "category": "troop",
+   "level": 14,
+   "maxLevel": 14
+  },
+  {
+   "at": "2026-12-19T19:47:25Z",
+   "key": "Ruin Witch",
+   "name": "Ruin Witch",
+   "category": "troop",
+   "level": 1,
+   "maxLevel": 5,
+   "unlocked": true
+  },
+  {
+   "at": "2026-12-19T19:47:25Z",
+   "key": "Ice Block Spell",
+   "name": "Ice Block Spell",
+   "category": "spell",
+   "level": 3,
+   "maxLevel": 6
   }
  ]
 }

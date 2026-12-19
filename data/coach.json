@@ -1,28 +1,28 @@
 {
- "headline": "Dark Elixir is your bottleneck, so put it into heroes first and keep the Archer Queen upgrading.",
- "note": "Nice work getting Angry Jelly to 4 this morning. Pets are cheap on time, but heroes are still 83 of 115, so heroes get the Dark Elixir before extra pet levels. Elixir has plenty of lab jobs to use it, so none of that needs to wait.",
+ "headline": "No hero or equipment levels lately, so get the Archer Queen upgrading and spend your ore on the Spiky Ball.",
+ "note": "Nice run today with Dragon 14, Ruin Witch 1, Ice Block 3 and Angry Jelly 4. Heroes and gear haven't moved at all, so that's the gap to close. Dark Elixir has to cover heroes and pets, so heroes come first and the Yak is cheap enough to fit alongside.",
  "focus": [
   {
    "where": "Hero Hall",
    "item": "Archer Queen to 84",
-   "why": "Core war hero, 195k Dark Elixir for 5 days"
+   "why": "195k DE for 5 days, and she carries your war attacks."
   },
   {
    "where": "Lab",
    "item": "Siege Barracks to 3",
-   "why": "Level 2 of 6 is very rushed, only 4 days"
+   "why": "Very low level, only 4 days, and it uses Elixir not DE."
   },
   {
    "where": "Pet House",
    "item": "Mighty Yak to 2",
-   "why": "Level 1 of 15, costs 40k Dark Elixir and 1 day"
+   "why": "Just 1 day and 40k DE, a cheap way to catch up."
   },
   {
    "where": "Blacksmith",
    "item": "Spiky Ball to 25",
-   "why": "Worn by the King, shiny ore only, instant"
+   "why": "Instant, shiny ore only, and the King wears it."
   }
  ],
- "at": "2026-12-19T10:41:36Z",
+ "at": "2026-12-19T19:47:31Z",
  "model": "claude-sonnet-5-5"
 }

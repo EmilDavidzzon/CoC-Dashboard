@@ -76,7 +76,7 @@
    "name": "Dragon",
    "category": "troop",
    "village": "home",
-   "level": 13,
+   "level": 14,
    "maxLevel": 14,
    "equippedOn": "",
    "key": "Dragon"
@@ -541,6 +541,15 @@
    "key": "Electrofire Wizard (BB)"
   },
   {
+   "name": "Ruin Witch",
+   "category": "troop",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 5,
+   "equippedOn": "",
+   "key": "Ruin Witch"
+  },
+  {
    "name": "Root Rider",
    "category": "troop",
    "village": "home",
@@ -859,7 +868,7 @@
    "name": "Ice Block Spell",
    "category": "spell",
    "village": "home",
-   "level": 2,
+   "level": 3,
    "maxLevel": 6,
    "equippedOn": "",
    "key": "Ice Block Spell"
