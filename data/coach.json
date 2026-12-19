@@ -1,28 +1,28 @@
 {
- "headline": "Keep every hero upgrading, and put Dragon Duke first since he is far behind at 14 of 30.",
- "note": "Dark Elixir will be your tight resource, so heroes come before pets and DE troops. Use Elixir on the Lab for your main war army troops. Spend ore on equipment your heroes actually wear.",
+ "headline": "Dark Elixir is your bottleneck, so put it into heroes first and keep the Archer Queen upgrading.",
+ "note": "Nice work getting Angry Jelly to 4 this morning. Pets are cheap on time, but heroes are still 83 of 115, so heroes get the Dark Elixir before extra pet levels. Elixir has plenty of lab jobs to use it, so none of that needs to wait.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Dragon Duke to 15",
-   "why": "Furthest behind hero, and he wears two equipment pieces."
+   "item": "Archer Queen to 84",
+   "why": "Core war hero, 195k Dark Elixir for 5 days"
   },
   {
    "where": "Lab",
-   "item": "Giant to 11",
-   "why": "Core war troop, rushed, only 3.5 days for 6.5M Elixir."
+   "item": "Siege Barracks to 3",
+   "why": "Level 2 of 6 is very rushed, only 4 days"
   },
   {
    "where": "Pet House",
    "item": "Mighty Yak to 2",
-   "why": "Very rushed pet, just 1 day and 40k Dark Elixir."
+   "why": "Level 1 of 15, costs 40k Dark Elixir and 1 day"
   },
   {
    "where": "Blacksmith",
    "item": "Spiky Ball to 25",
-   "why": "Worn by Barbarian King, costs only shiny ore, instant."
+   "why": "Worn by the King, shiny ore only, instant"
   }
  ],
- "at": "2026-12-18T15:27:01Z",
+ "at": "2026-12-19T10:41:36Z",
  "model": "claude-sonnet-5-5"
 }
