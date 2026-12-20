@@ -40,6 +40,14 @@
    "category": "hero",
    "level": 84,
    "maxLevel": 115
+  },
+  {
+   "at": "2026-12-20T14:25:02Z",
+   "key": "Baby Dragon (BB)",
+   "name": "Baby Dragon",
+   "category": "builder",
+   "level": 15,
+   "maxLevel": 20
   }
  ]
 }

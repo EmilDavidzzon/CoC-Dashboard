@@ -117,7 +117,7 @@
    "info": "Donate 25000 capacity worth of reinforcements to Clanmates",
    "village": "home",
    "stars": 3,
-   "value": 32889,
+   "value": 32944,
    "target": 25000
   },
   {
@@ -189,7 +189,7 @@
    "info": "Donate 2000 Spell storage capacity worth of Spells",
    "village": "home",
    "stars": 1,
-   "value": 991,
+   "value": 994,
    "target": 2000
   },
   {
@@ -285,7 +285,7 @@
    "info": "Earn 50000 points in Season Challenges",
    "village": "home",
    "stars": 3,
-   "value": 79880,
+   "value": 79900,
    "target": 50000
   },
   {

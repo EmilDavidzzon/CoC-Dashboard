@@ -1,28 +1,28 @@
 {
- "headline": "Keep every hero busy: start Archer Queen 84 and use your ore on the Spiky Ball.",
- "note": "Nice start on the King at 84 and the Ruin Witch and Dragon upgrades. Equipment hasn't moved at all, and the Spiky Ball is instant and needs only shiny ore. Dark Elixir is stretched across heroes, pets and lab, so heroes come first.",
+ "headline": "Get Archer Queen going to level 84 so she catches up with your freshly upgraded King.",
+ "note": "Nice week: King at 84, Angry Jelly at 4 and Ruin Witch unlocked, so pace is healthy. Your log says Baby Dragon hit 15, but the list shows 8/13, so check that in game before spending on it. Spend ore on gear your heroes actually wear and keep the cheap pet upgrades rolling.",
  "focus": [
   {
    "where": "Hero Hall",
    "item": "Archer Queen to 84",
-   "why": "195k DE for 5 days keeps your second main hero climbing."
-  },
-  {
-   "where": "Blacksmith",
-   "item": "Spiky Ball to 25",
-   "why": "Instant, shiny ore only, and the King wears it."
+   "why": "Queen trails King by one level and costs 195k DE."
   },
   {
    "where": "Lab",
    "item": "Siege Barracks to 3",
-   "why": "Badly rushed at 2/6, and only 4 days for 5M Elixir."
+   "why": "Level 2 of 6 is rushed, and it only takes 4 days."
   },
   {
    "where": "Pet House",
    "item": "Mighty Yak to 2",
-   "why": "Just 1 day and 40k DE for an easy pet level."
+   "why": "Level 1 of 15 for 40k DE and just 1 day."
+  },
+  {
+   "where": "Blacksmith",
+   "item": "Spiky Ball to 25",
+   "why": "Worn by your King, costs only shiny ore, instant."
   }
  ],
- "at": "2026-12-20T01:51:28Z",
+ "at": "2026-12-20T14:25:10Z",
  "model": "claude-sonnet-5-5"
 }
