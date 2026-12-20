@@ -1,28 +1,28 @@
 {
- "headline": "No hero or equipment levels lately, so get the Archer Queen upgrading and spend your ore on the Spiky Ball.",
- "note": "Nice run today with Dragon 14, Ruin Witch 1, Ice Block 3 and Angry Jelly 4. Heroes and gear haven't moved at all, so that's the gap to close. Dark Elixir has to cover heroes and pets, so heroes come first and the Yak is cheap enough to fit alongside.",
+ "headline": "Keep every hero busy: start Archer Queen 84 and use your ore on the Spiky Ball.",
+ "note": "Nice start on the King at 84 and the Ruin Witch and Dragon upgrades. Equipment hasn't moved at all, and the Spiky Ball is instant and needs only shiny ore. Dark Elixir is stretched across heroes, pets and lab, so heroes come first.",
  "focus": [
   {
    "where": "Hero Hall",
    "item": "Archer Queen to 84",
-   "why": "195k DE for 5 days, and she carries your war attacks."
-  },
-  {
-   "where": "Lab",
-   "item": "Siege Barracks to 3",
-   "why": "Very low level, only 4 days, and it uses Elixir not DE."
-  },
-  {
-   "where": "Pet House",
-   "item": "Mighty Yak to 2",
-   "why": "Just 1 day and 40k DE, a cheap way to catch up."
+   "why": "195k DE for 5 days keeps your second main hero climbing."
   },
   {
    "where": "Blacksmith",
    "item": "Spiky Ball to 25",
    "why": "Instant, shiny ore only, and the King wears it."
+  },
+  {
+   "where": "Lab",
+   "item": "Siege Barracks to 3",
+   "why": "Badly rushed at 2/6, and only 4 days for 5M Elixir."
+  },
+  {
+   "where": "Pet House",
+   "item": "Mighty Yak to 2",
+   "why": "Just 1 day and 40k DE for an easy pet level."
   }
  ],
- "at": "2026-12-19T19:47:31Z",
+ "at": "2026-12-20T01:51:28Z",
  "model": "claude-sonnet-5-5"
 }
