@@ -109,7 +109,7 @@
    "info": "Successfully defend against 500 attacks",
    "village": "home",
    "stars": 3,
-   "value": 2013,
+   "value": 2014,
    "target": 500
   },
   {
@@ -117,7 +117,7 @@
    "info": "Donate 25000 capacity worth of reinforcements to Clanmates",
    "village": "home",
    "stars": 3,
-   "value": 33049,
+   "value": 33104,
    "target": 25000
   },
   {
@@ -189,7 +189,7 @@
    "info": "Donate 2000 Spell storage capacity worth of Spells",
    "village": "home",
    "stars": 1,
-   "value": 998,
+   "value": 1001,
    "target": 2000
   },
   {
@@ -285,7 +285,7 @@
    "info": "Earn 50000 points in Season Challenges",
    "village": "home",
    "stars": 3,
-   "value": 80100,
+   "value": 80120,
    "target": 50000
   },
   {
@@ -325,7 +325,7 @@
    "info": "Donate 1000 Siege Machines",
    "village": "home",
    "stars": 1,
-   "value": 82,
+   "value": 83,
    "target": 1000
   },
   {

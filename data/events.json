@@ -48,6 +48,14 @@
    "category": "builder",
    "level": 15,
    "maxLevel": 20
+  },
+  {
+   "at": "2026-12-22T14:56:11Z",
+   "key": "Poison Lizard",
+   "name": "Poison Lizard",
+   "category": "pet",
+   "level": 7,
+   "maxLevel": 15
   }
  ]
 }

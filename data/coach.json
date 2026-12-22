@@ -1,28 +1,28 @@
 {
- "headline": "Keep all six heroes upgrading, starting with Archer Queen, who is one level behind the King.",
- "note": "Nice run lately: King to 84, Angry Jelly to 4, and a few lab finishes. Your log says Baby Dragon hit level 15, but the list shows 8/13, so check that in game. Dark Elixir is the bottleneck with this many heroes and pets, so pick the cheap, short upgrades first.",
+ "headline": "Keep every hero upgrading, and start Minion Prince 62 since he is furthest behind at 61/100.",
+ "note": "Good week: Barbarian King hit 84, Poison Lizard hit 7 today, and a few lab and pet levels landed. Equipment has not moved at all, so spend your shiny ore on worn gear. Also, your log shows Baby Dragon at level 15 but the lab list says 8/13, so check that the data is syncing right.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Archer Queen to 84",
-   "why": "Heroes should never sit idle, and she trails the King."
-  },
-  {
-   "where": "Lab",
-   "item": "Siege Barracks to 3",
-   "why": "Only 2/6 and just 4 days for 5M Elixir."
-  },
-  {
-   "where": "Pet House",
-   "item": "Mighty Yak to 2",
-   "why": "Level 1 of 15, and it only takes 1 day."
+   "item": "Minion Prince to 62",
+   "why": "Lowest hero relative to cap, only 5 days, 155k DE"
   },
   {
    "where": "Blacksmith",
    "item": "Spiky Ball to 25",
-   "why": "Instant, shiny ore only, and the King wears it."
+   "why": "Worn by King, only shiny ore, instant, equipment has stalled"
+  },
+  {
+   "where": "Pet House",
+   "item": "Mighty Yak to 2",
+   "why": "Level 1/15 and only 1 day, a cheap quick win"
+  },
+  {
+   "where": "Lab",
+   "item": "Siege Barracks to 3",
+   "why": "Only 2/6, 4 days for 5M Elixir, cheap catch-up"
   }
  ],
- "at": "2026-12-22T07:00:06Z",
+ "at": "2026-12-22T14:56:15Z",
  "model": "claude-sonnet-5-5"
 }
