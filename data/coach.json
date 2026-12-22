@@ -1,28 +1,28 @@
 {
- "headline": "Get Archer Queen going to level 84 so she catches up with your freshly upgraded King.",
- "note": "Nice week: King at 84, Angry Jelly at 4 and Ruin Witch unlocked, so pace is healthy. Your log says Baby Dragon hit 15, but the list shows 8/13, so check that in game before spending on it. Spend ore on gear your heroes actually wear and keep the cheap pet upgrades rolling.",
+ "headline": "Keep all six heroes upgrading, starting with Archer Queen, who is one level behind the King.",
+ "note": "Nice run lately: King to 84, Angry Jelly to 4, and a few lab finishes. Your log says Baby Dragon hit level 15, but the list shows 8/13, so check that in game. Dark Elixir is the bottleneck with this many heroes and pets, so pick the cheap, short upgrades first.",
  "focus": [
   {
    "where": "Hero Hall",
    "item": "Archer Queen to 84",
-   "why": "Queen trails King by one level and costs 195k DE."
+   "why": "Heroes should never sit idle, and she trails the King."
   },
   {
    "where": "Lab",
    "item": "Siege Barracks to 3",
-   "why": "Level 2 of 6 is rushed, and it only takes 4 days."
+   "why": "Only 2/6 and just 4 days for 5M Elixir."
   },
   {
    "where": "Pet House",
    "item": "Mighty Yak to 2",
-   "why": "Level 1 of 15 for 40k DE and just 1 day."
+   "why": "Level 1 of 15, and it only takes 1 day."
   },
   {
    "where": "Blacksmith",
    "item": "Spiky Ball to 25",
-   "why": "Worn by your King, costs only shiny ore, instant."
+   "why": "Instant, shiny ore only, and the King wears it."
   }
  ],
- "at": "2026-12-20T14:25:10Z",
+ "at": "2026-12-22T07:00:06Z",
  "model": "claude-sonnet-5-5"
 }
