@@ -77,7 +77,7 @@
    "info": "Destroy 2000 Walls in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 76431,
+   "value": 76483,
    "target": 2000
   },
   {
@@ -85,7 +85,7 @@
    "info": "Destroy 2000 Town Halls in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 4374,
+   "value": 4375,
    "target": 2000
   },
   {
@@ -93,7 +93,7 @@
    "info": "Destroy 2500 Builder's Huts in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 16631,
+   "value": 16647,
    "target": 2500
   },
   {
@@ -101,7 +101,7 @@
    "info": "Win 5000 Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 5738,
+   "value": 5742,
    "target": 5000
   },
   {
@@ -117,7 +117,7 @@
    "info": "Donate 25000 capacity worth of reinforcements to Clanmates",
    "village": "home",
    "stars": 3,
-   "value": 33104,
+   "value": 33183,
    "target": 25000
   },
   {
@@ -125,7 +125,7 @@
    "info": "Destroy 5000 Mortars in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 13952,
+   "value": 13961,
    "target": 5000
   },
   {
@@ -133,7 +133,7 @@
    "info": "Steal 1000000 Dark Elixir",
    "village": "home",
    "stars": 3,
-   "value": 32830888,
+   "value": 32859176,
    "target": 1000000
   },
   {
@@ -149,7 +149,7 @@
    "info": "Destroy 2500 X-Bows in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 9754,
+   "value": 9759,
    "target": 2500
   },
   {
@@ -157,7 +157,7 @@
    "info": "Destroy 5000 Inferno Towers in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 6185,
+   "value": 6191,
    "target": 5000
   },
   {
@@ -173,7 +173,7 @@
    "info": "Collect 100000000 Gold from the Clan Castle",
    "village": "home",
    "stars": 3,
-   "value": 717832116,
+   "value": 722425794,
    "target": 100000000
   },
   {
@@ -189,7 +189,7 @@
    "info": "Donate 2000 Spell storage capacity worth of Spells",
    "village": "home",
    "stars": 1,
-   "value": 1001,
+   "value": 1006,
    "target": 2000
   },
   {
@@ -285,7 +285,7 @@
    "info": "Earn 50000 points in Season Challenges",
    "village": "home",
    "stars": 3,
-   "value": 80120,
+   "value": 80210,
    "target": 50000
   },
   {
@@ -293,7 +293,7 @@
    "info": "Destroy 4000 Scattershots in Multiplayer battles",
    "village": "home",
    "stars": 2,
-   "value": 3535,
+   "value": 3537,
    "target": 4000
   },
   {
@@ -301,7 +301,7 @@
    "info": "Destroy 2000 weaponized Town Halls in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 2112,
+   "value": 2113,
    "target": 2000
   },
   {
@@ -309,7 +309,7 @@
    "info": "Destroy 2500 weaponized Builder's Huts in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 9155,
+   "value": 9171,
    "target": 2500
   },
   {
@@ -325,7 +325,7 @@
    "info": "Donate 1000 Siege Machines",
    "village": "home",
    "stars": 1,
-   "value": 83,
+   "value": 84,
    "target": 1000
   },
   {
@@ -349,7 +349,7 @@
    "info": "Destroy 4000 Spell Towers in Multiplayer Battles",
    "village": "home",
    "stars": 2,
-   "value": 3140,
+   "value": 3143,
    "target": 4000
   },
   {
@@ -357,7 +357,7 @@
    "info": "Destroy 2000 Monoliths in Multiplayer Battles",
    "village": "home",
    "stars": 2,
-   "value": 1364,
+   "value": 1365,
    "target": 2000
   },
   {
@@ -381,7 +381,7 @@
    "info": "Destroy 5000 Multi-Archer Towers in Multiplayer Battles",
    "village": "home",
    "stars": 2,
-   "value": 3933,
+   "value": 3940,
    "target": 5000
   },
   {
@@ -389,7 +389,7 @@
    "info": "Destroy 5000 Ricochet Cannons in Multiplayer Battles",
    "village": "home",
    "stars": 2,
-   "value": 3866,
+   "value": 3870,
    "target": 5000
   },
   {
@@ -397,7 +397,7 @@
    "info": "Destroy 4000 Firespitters in Multiplayer Battles",
    "village": "home",
    "stars": 2,
-   "value": 2040,
+   "value": 2042,
    "target": 4000
   },
   {
@@ -405,7 +405,7 @@
    "info": "Destroy 2000 Multi-Gear Towers in Multiplayer Battles",
    "village": "home",
    "stars": 2,
-   "value": 1120,
+   "value": 1123,
    "target": 2000
   },
   {
@@ -421,7 +421,7 @@
    "info": "Destroy 2000 Crafted Defenses in Multiplayer Battles",
    "village": "home",
    "stars": 2,
-   "value": 1471,
+   "value": 1474,
    "target": 2000
   },
   {

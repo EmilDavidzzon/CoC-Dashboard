@@ -1,28 +1,28 @@
 {
- "headline": "Keep every hero upgrading, and start Minion Prince 62 since he is furthest behind at 61/100.",
- "note": "Good week: Barbarian King hit 84, Poison Lizard hit 7 today, and a few lab and pet levels landed. Equipment has not moved at all, so spend your shiny ore on worn gear. Also, your log shows Baby Dragon at level 15 but the lab list says 8/13, so check that the data is syncing right.",
+ "headline": "Get Archer Queen and Dragon Duke upgrading, and spend your shiny ore on Spiky Ball, since equipment hasn't moved in 4.5 days.",
+ "note": "Nice work getting Barbarian King to 84 and finishing Poison Lizard 7 and Ruin Witch 1 this week. Dark Elixir is tight with so many pets and troops waiting, so heroes come first. The pets can wait for whatever is left over.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Minion Prince to 62",
-   "why": "Lowest hero relative to cap, only 5 days, 155k DE"
+   "item": "Archer Queen to 84",
+   "why": "Keeps a core war hero moving, 195k Dark Elixir for 5 days."
+  },
+  {
+   "where": "Hero Hall",
+   "item": "Dragon Duke to 15",
+   "why": "Furthest behind at 14/30, so it gains the most from catching up."
   },
   {
    "where": "Blacksmith",
    "item": "Spiky Ball to 25",
-   "why": "Worn by King, only shiny ore, instant, equipment has stalled"
-  },
-  {
-   "where": "Pet House",
-   "item": "Mighty Yak to 2",
-   "why": "Level 1/15 and only 1 day, a cheap quick win"
+   "why": "Instant, shiny ore only, and Barbarian King wears it."
   },
   {
    "where": "Lab",
    "item": "Siege Barracks to 3",
-   "why": "Only 2/6, 4 days for 5M Elixir, cheap catch-up"
+   "why": "Only 2/6, and 4 days for 5M Elixir is a good deal."
   }
  ],
- "at": "2026-12-22T14:56:15Z",
+ "at": "2026-12-23T01:17:09Z",
  "model": "claude-sonnet-5-5"
 }

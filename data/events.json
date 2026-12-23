@@ -56,6 +56,14 @@
    "category": "pet",
    "level": 7,
    "maxLevel": 15
+  },
+  {
+   "at": "2026-12-23T01:17:05Z",
+   "key": "Battle Copter (BB)",
+   "name": "Battle Copter",
+   "category": "builder",
+   "level": 25,
+   "maxLevel": 35
   }
  ]
 }
