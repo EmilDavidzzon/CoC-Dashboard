@@ -64,6 +64,14 @@
    "category": "builder",
    "level": 25,
    "maxLevel": 35
+  },
+  {
+   "at": "2026-12-24T01:50:25Z",
+   "key": "Barbarian King",
+   "name": "Barbarian King",
+   "category": "hero",
+   "level": 85,
+   "maxLevel": 115
   }
  ]
 }
