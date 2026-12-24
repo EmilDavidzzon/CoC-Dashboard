@@ -72,6 +72,14 @@
    "category": "hero",
    "level": 85,
    "maxLevel": 115
+  },
+  {
+   "at": "2026-12-24T16:24:59Z",
+   "key": "Boxer Giant (BB)",
+   "name": "Boxer Giant",
+   "category": "builder",
+   "level": 15,
+   "maxLevel": 20
   }
  ]
 }

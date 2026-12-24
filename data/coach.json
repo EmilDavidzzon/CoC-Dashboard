@@ -1,28 +1,28 @@
 {
- "headline": "Barbarian King just hit 85, so make sure every hero has an upgrade running and spend your ore.",
- "note": "Nice work getting the King to 85 this morning. Equipment hasn't moved in 5.5 days, and those upgrades are instant, so spend the ore. Dark Elixir is your bottleneck, so heroes come first (Minion Prince at 61/100 is the furthest behind), then pets and lab troops.",
+ "headline": "Barbarian King just hit 85, so send him straight into level 86 and keep every hero busy.",
+ "note": "Nice week for the King, pets and spells, but equipment hasn't moved at all. Spiky Ball is instant and only needs shiny ore, so that is the easy fix. Dark Elixir is going to be your bottleneck, so put Elixir-only upgrades like Grand Warden and the Lab troops to work while it refills.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Archer Queen to 84",
-   "why": "Cheapest hero upgrade at 195k DE and 5 days, and she trails the King."
+   "item": "Barbarian King to 86",
+   "why": "He just finished 85, so he is free and a war staple."
   },
   {
    "where": "Blacksmith",
    "item": "Spiky Ball to 25",
-   "why": "Instant for 3400 shiny ore, and the King wears it."
+   "why": "Instant, shiny ore only, and the King wears it."
   },
   {
    "where": "Lab",
-   "item": "Siege Barracks to 3",
-   "why": "Only 2/6, so far behind, and just 4 days for 5M Elixir."
+   "item": "Wall Breaker to 10",
+   "why": "Elixir only, 4 days, and it is well below TH18 max."
   },
   {
    "where": "Pet House",
    "item": "Mighty Yak to 2",
-   "why": "Only 1 day and 40k DE for a pet sitting at level 1."
+   "why": "Only 1 day and 40k Dark Elixir for a level gain."
   }
  ],
- "at": "2026-12-24T01:50:28Z",
+ "at": "2026-12-24T16:25:06Z",
  "model": "claude-sonnet-5-5"
 }
