@@ -1,28 +1,28 @@
 {
- "headline": "Barbarian King just hit 85, so send him straight into level 86 and keep every hero busy.",
- "note": "Nice week for the King, pets and spells, but equipment hasn't moved at all. Spiky Ball is instant and only needs shiny ore, so that is the easy fix. Dark Elixir is going to be your bottleneck, so put Elixir-only upgrades like Grand Warden and the Lab troops to work while it refills.",
+ "headline": "Keep all six heroes upgrading, and start Minion Prince 62 since he is the furthest behind at 61 of 100.",
+ "note": "Nice week: King reached 85, Blizzard Axe jumped to 23 and a few pets moved. Dark Elixir will run short with so many DE upgrades queued, so favour the cheap, quick ones. Blizzard Axe has no cost listed, so check it in game before spending ore elsewhere.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Barbarian King to 86",
-   "why": "He just finished 85, so he is free and a war staple."
-  },
-  {
-   "where": "Blacksmith",
-   "item": "Spiky Ball to 25",
-   "why": "Instant, shiny ore only, and the King wears it."
+   "item": "Minion Prince to level 62",
+   "why": "Most behind of your heroes, only 155k DE and 5 days"
   },
   {
    "where": "Lab",
-   "item": "Wall Breaker to 10",
-   "why": "Elixir only, 4 days, and it is well below TH18 max."
+   "item": "Siege Barracks to level 3",
+   "why": "Level 2 of 6 is rushed, and 4 days is quick"
   },
   {
    "where": "Pet House",
-   "item": "Mighty Yak to 2",
-   "why": "Only 1 day and 40k Dark Elixir for a level gain."
+   "item": "Mighty Yak to level 2",
+   "why": "Level 1 of 15, costs 40k DE and takes 1 day"
+  },
+  {
+   "where": "Blacksmith",
+   "item": "Spiky Ball to level 25",
+   "why": "Worn by King, instant, shiny ore only"
   }
  ],
- "at": "2026-12-24T16:25:06Z",
+ "at": "2026-12-25T01:44:50Z",
  "model": "claude-sonnet-5-5"
 }

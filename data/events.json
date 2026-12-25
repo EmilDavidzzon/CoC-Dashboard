@@ -80,6 +80,30 @@
    "category": "builder",
    "level": 15,
    "maxLevel": 20
+  },
+  {
+   "at": "2026-12-25T01:44:43Z",
+   "key": "Blizzard Axe",
+   "name": "Blizzard Axe",
+   "category": "equipment",
+   "level": 21,
+   "maxLevel": 33
+  },
+  {
+   "at": "2026-12-25T01:44:43Z",
+   "key": "Blizzard Axe",
+   "name": "Blizzard Axe",
+   "category": "equipment",
+   "level": 22,
+   "maxLevel": 33
+  },
+  {
+   "at": "2026-12-25T01:44:43Z",
+   "key": "Blizzard Axe",
+   "name": "Blizzard Axe",
+   "category": "equipment",
+   "level": 23,
+   "maxLevel": 33
   }
  ]
 }
