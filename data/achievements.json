@@ -77,7 +77,7 @@
    "info": "Destroy 2000 Walls in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 76521,
+   "value": 76536,
    "target": 2000
   },
   {
@@ -93,7 +93,7 @@
    "info": "Destroy 2500 Builder's Huts in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 16681,
+   "value": 16686,
    "target": 2500
   },
   {
@@ -101,7 +101,7 @@
    "info": "Win 5000 Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 5751,
+   "value": 5752,
    "target": 5000
   },
   {
@@ -125,7 +125,7 @@
    "info": "Destroy 5000 Mortars in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 13984,
+   "value": 13987,
    "target": 5000
   },
   {
@@ -133,7 +133,7 @@
    "info": "Steal 1000000 Dark Elixir",
    "village": "home",
    "stars": 3,
-   "value": 32942940,
+   "value": 32950334,
    "target": 1000000
   },
   {
@@ -157,7 +157,7 @@
    "info": "Destroy 5000 Inferno Towers in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 6205,
+   "value": 6207,
    "target": 5000
   },
   {
@@ -309,7 +309,7 @@
    "info": "Destroy 2500 weaponized Builder's Huts in Multiplayer battles",
    "village": "home",
    "stars": 3,
-   "value": 9196,
+   "value": 9201,
    "target": 2500
   },
   {
@@ -381,7 +381,7 @@
    "info": "Destroy 5000 Multi-Archer Towers in Multiplayer Battles",
    "village": "home",
    "stars": 2,
-   "value": 3958,
+   "value": 3959,
    "target": 5000
   },
   {
@@ -389,7 +389,7 @@
    "info": "Destroy 5000 Ricochet Cannons in Multiplayer Battles",
    "village": "home",
    "stars": 2,
-   "value": 3882,
+   "value": 3883,
    "target": 5000
   },
   {
@@ -397,7 +397,7 @@
    "info": "Destroy 4000 Firespitters in Multiplayer Battles",
    "village": "home",
    "stars": 2,
-   "value": 2050,
+   "value": 2051,
    "target": 4000
   },
   {
@@ -421,7 +421,7 @@
    "info": "Destroy 2000 Crafted Defenses in Multiplayer Battles",
    "village": "home",
    "stars": 2,
-   "value": 1480,
+   "value": 1481,
    "target": 2000
   },
   {
