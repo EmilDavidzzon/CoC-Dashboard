@@ -104,6 +104,14 @@
    "category": "equipment",
    "level": 23,
    "maxLevel": 33
+  },
+  {
+   "at": "2026-12-25T08:54:58Z",
+   "key": "Poison Lizard",
+   "name": "Poison Lizard",
+   "category": "pet",
+   "level": 8,
+   "maxLevel": 15
   }
  ]
 }

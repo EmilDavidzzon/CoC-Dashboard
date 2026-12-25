@@ -1,28 +1,28 @@
 {
- "headline": "Keep all six heroes upgrading, and start Minion Prince 62 since he is the furthest behind at 61 of 100.",
- "note": "Nice week: King reached 85, Blizzard Axe jumped to 23 and a few pets moved. Dark Elixir will run short with so many DE upgrades queued, so favour the cheap, quick ones. Blizzard Axe has no cost listed, so check it in game before spending ore elsewhere.",
+ "headline": "Keep the heroes moving: start Minion Prince 62, he's the furthest behind at 61 of 100.",
+ "note": "Nice week: King to 85, Poison Lizard to 8 and Blizzard Axe up three levels today. Dark Elixir is what you'll run short of, so spend it on hero levels first and pets second. Use the Blacksmith for quick wins that need no glowy or starry ore.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Minion Prince to level 62",
-   "why": "Most behind of your heroes, only 155k DE and 5 days"
+   "item": "Minion Prince to 62",
+   "why": "Most rushed hero, 155k DE for 5 days is decent value."
   },
   {
    "where": "Lab",
-   "item": "Siege Barracks to level 3",
-   "why": "Level 2 of 6 is rushed, and 4 days is quick"
+   "item": "Siege Barracks to 3",
+   "why": "Level 2 of 6 is badly rushed, and 4 days is quick."
   },
   {
    "where": "Pet House",
-   "item": "Mighty Yak to level 2",
-   "why": "Level 1 of 15, costs 40k DE and takes 1 day"
+   "item": "Mighty Yak to 2",
+   "why": "Only 40k DE and 1 day, so it's nearly free progress."
   },
   {
    "where": "Blacksmith",
-   "item": "Spiky Ball to level 25",
-   "why": "Worn by King, instant, shiny ore only"
+   "item": "Spiky Ball to 25",
+   "why": "Worn by King, instant, and needs shiny ore only."
   }
  ],
- "at": "2026-12-25T01:44:50Z",
+ "at": "2026-12-25T08:55:00Z",
  "model": "claude-sonnet-5-5"
 }
