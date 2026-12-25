@@ -173,7 +173,7 @@
    "info": "Collect 100000000 Gold from the Clan Castle",
    "village": "home",
    "stars": 3,
-   "value": 728641984,
+   "value": 730193984,
    "target": 100000000
   },
   {
@@ -221,7 +221,7 @@
    "info": "Destroy 2000 Builder Halls in Builder Battles",
    "village": "builderBase",
    "stars": 2,
-   "value": 1136,
+   "value": 1142,
    "target": 2000
   },
   {
@@ -253,7 +253,7 @@
    "info": "Earn 50000 points in Clan Games",
    "village": "home",
    "stars": 1,
-   "value": 31050,
+   "value": 31650,
    "target": 50000
   },
   {
@@ -285,7 +285,7 @@
    "info": "Earn 50000 points in Season Challenges",
    "village": "home",
    "stars": 3,
-   "value": 80430,
+   "value": 80540,
    "target": 50000
   },
   {
@@ -333,7 +333,7 @@
    "info": "Loot 1000000 Capital Gold during Raid attacks",
    "village": "clanCapital",
    "stars": 2,
-   "value": 268465,
+   "value": 282330,
    "target": 1000000
   },
   {
@@ -341,7 +341,7 @@
    "info": "Contribute 500000 Capital Gold to upgrades in the Clan Capital",
    "village": "clanCapital",
    "stars": 1,
-   "value": 432661,
+   "value": 450338,
    "target": 500000
   },
   {
