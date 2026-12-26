@@ -503,6 +503,24 @@
    "siegeMax": 36,
    "equipmentLevels": 455,
    "equipmentMax": 726
+  },
+  {
+   "at": "2026-12-26T15:14:47Z",
+   "warStars": 871,
+   "trophies": 771,
+   "expLevel": 207,
+   "heroLevels": 352,
+   "heroMax": 510,
+   "troopLevels": 232,
+   "troopMax": 340,
+   "spellLevels": 89,
+   "spellMax": 134,
+   "petLevels": 74,
+   "petMax": 160,
+   "siegeLevels": 21,
+   "siegeMax": 36,
+   "equipmentLevels": 455,
+   "equipmentMax": 726
   }
  ]
 }
