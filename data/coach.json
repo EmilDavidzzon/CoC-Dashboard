@@ -1,28 +1,28 @@
 {
- "headline": "Keep the heroes moving: start Minion Prince 62, he's the furthest behind at 61 of 100.",
- "note": "Nice week: King to 85, Poison Lizard to 8 and Blizzard Axe up three levels today. Dark Elixir is what you'll run short of, so spend it on hero levels first and pets second. Use the Blacksmith for quick wins that need no glowy or starry ore.",
+ "headline": "Keep every hero upgrading and start Minion Prince level 62 today, since he is furthest behind at 61 of 100.",
+ "note": "Nice work getting Barbarian King to 85 and Blizzard Axe up three levels, plus Poison Lizard to 8. Troops and spells have been slow, only about 2 troop levels and 1 spell level this week, so give the Lab a quick, cheap upgrade next. Dark Elixir gets tight with heroes and pets sharing it, so keep an eye on it.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Minion Prince to 62",
-   "why": "Most rushed hero, 155k DE for 5 days is decent value."
+   "item": "Minion Prince to level 62",
+   "why": "Biggest gap to max, 155k DE and only 5 days"
   },
   {
    "where": "Lab",
-   "item": "Siege Barracks to 3",
-   "why": "Level 2 of 6 is badly rushed, and 4 days is quick."
+   "item": "Wall Breaker to level 10",
+   "why": "Rushed at 9/15, cheap 5M Elixir, only 4 days"
   },
   {
    "where": "Pet House",
-   "item": "Mighty Yak to 2",
-   "why": "Only 40k DE and 1 day, so it's nearly free progress."
+   "item": "Mighty Yak to level 2",
+   "why": "Only 1 day for 40k DE, pet is at 1/15"
   },
   {
    "where": "Blacksmith",
-   "item": "Spiky Ball to 25",
-   "why": "Worn by King, instant, and needs shiny ore only."
+   "item": "Spiky Ball to level 25",
+   "why": "Worn by Barbarian King, 3400 shiny ore only, instant"
   }
  ],
- "at": "2026-12-25T08:55:00Z",
+ "at": "2026-12-26T08:33:12Z",
  "model": "claude-sonnet-5-5"
 }
