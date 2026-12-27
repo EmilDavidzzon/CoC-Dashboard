@@ -117,7 +117,7 @@
    "info": "Donate 25000 capacity worth of reinforcements to Clanmates",
    "village": "home",
    "stars": 3,
-   "value": 33187,
+   "value": 33194,
    "target": 25000
   },
   {
@@ -133,7 +133,7 @@
    "info": "Steal 1000000 Dark Elixir",
    "village": "home",
    "stars": 3,
-   "value": 33011084,
+   "value": 33012254,
    "target": 1000000
   },
   {
@@ -165,7 +165,7 @@
    "info": "Score 1000 Stars for your clan in Clan War battles",
    "village": "home",
    "stars": 2,
-   "value": 873,
+   "value": 876,
    "target": 1000
   },
   {
@@ -189,7 +189,7 @@
    "info": "Donate 2000 Spell storage capacity worth of Spells",
    "village": "home",
    "stars": 1,
-   "value": 1007,
+   "value": 1010,
    "target": 2000
   },
   {
