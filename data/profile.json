@@ -5,7 +5,7 @@
    "name": "Kungen_Emil",
    "townHallLevel": 19,
    "expLevel": 207,
-   "trophies": 790,
+   "trophies": 0,
    "bestTrophies": 3202,
    "warStars": 876,
    "attackWins": 0,
@@ -15,14 +15,14 @@
    "bestBuilderBaseTrophies": 3221,
    "role": "admin",
    "warPreference": "in",
-   "donations": 2814,
-   "donationsReceived": 1491,
+   "donations": 0,
+   "donationsReceived": 0,
    "clanCapitalContributions": 450338,
    "clanName": "FLYING DUTCHMAN",
    "clanLevel": 24,
-   "league": "Electro League 32",
+   "league": "Electro League 33",
    "builderLeague": "Steel League III",
-   "fetchedAt": "2026-12-28T01:39:41Z"
+   "fetchedAt": "2026-12-28T09:41:19Z"
   }
  ]
 }
