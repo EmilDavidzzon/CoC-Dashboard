@@ -1,28 +1,28 @@
 {
- "headline": "Keep Archer Queen upgrading and spend your Dark Elixir on the cheap, quick upgrades first.",
- "note": "Nice week: King 85, Blizzard Axe up three levels, and Poison Lizard 8. Dark Elixir is your bottleneck, since heroes, pets and lab troops all pull from it. Grab the short, cheap upgrades first and save the big 200k+ ones for when the storage is full.",
+ "headline": "Keep the heroes rolling: Royal Champion and Dragon Duke just finished, so start the Minion Prince and Archer Queen next.",
+ "note": "Nice day on 28 December with Royal Champion 45, Dragon Duke 15 and Wizard 12 all landing together. Minion Prince at 61/100 is your most rushed hero, so get him moving. Barbarian King at 85 is next in line once a builder frees up, and Blizzard Axe is the worn piece furthest behind.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Archer Queen to 84",
-   "why": "Only 5 days, and she is behind the King."
+   "item": "Minion Prince to level 62",
+   "why": "Furthest behind at 61/100, and only 5 days"
+  },
+  {
+   "where": "Hero Hall",
+   "item": "Archer Queen to level 84",
+   "why": "Core war hero, 5 days for 195k Dark Elixir"
   },
   {
    "where": "Lab",
-   "item": "Siege Barracks to 3",
-   "why": "Very rushed at 2/6 and only 4 days."
-  },
-  {
-   "where": "Pet House",
-   "item": "Mighty Yak to 2",
-   "why": "1/15 for 40k Dark Elixir and just 1 day."
+   "item": "Siege Barracks to level 3",
+   "why": "Only 2/6 and just 4 days, cheap progress"
   },
   {
    "where": "Blacksmith",
-   "item": "Spiky Ball to 25",
-   "why": "Instant, ore is ready, and the King wears it."
+   "item": "Blizzard Axe to level 24",
+   "why": "Worn by King and 23/33, the biggest gap"
   }
  ],
- "at": "2026-12-28T01:39:46Z",
+ "at": "2026-12-28T20:45:52Z",
  "model": "claude-sonnet-5-5"
 }

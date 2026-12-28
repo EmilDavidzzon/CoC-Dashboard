@@ -58,7 +58,7 @@
    "name": "Wizard",
    "category": "troop",
    "village": "home",
-   "level": 11,
+   "level": 12,
    "maxLevel": 15,
    "equippedOn": "",
    "key": "Wizard"
@@ -283,7 +283,7 @@
    "name": "Baby Dragon",
    "category": "builder",
    "village": "builderBase",
-   "level": 15,
+   "level": 16,
    "maxLevel": 20,
    "equippedOn": "",
    "key": "Baby Dragon (BB)"
@@ -922,7 +922,7 @@
    "name": "Royal Champion",
    "category": "hero",
    "village": "home",
-   "level": 44,
+   "level": 45,
    "maxLevel": 60,
    "equippedOn": "",
    "key": "Royal Champion"
@@ -949,7 +949,7 @@
    "name": "Dragon Duke",
    "category": "hero",
    "village": "home",
-   "level": 14,
+   "level": 15,
    "maxLevel": 30,
    "equippedOn": "",
    "key": "Dragon Duke"
@@ -1025,6 +1025,15 @@
    "maxLevel": 27,
    "equippedOn": "Royal Champion",
    "key": "Electro Boots"
+  },
+  {
+   "name": "Lavaloon Puppet",
+   "category": "equipment",
+   "village": "home",
+   "level": 15,
+   "maxLevel": 27,
+   "equippedOn": "",
+   "key": "Lavaloon Puppet"
   },
   {
    "name": "Meteor Staff",

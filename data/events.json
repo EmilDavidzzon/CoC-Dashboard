@@ -120,6 +120,47 @@
    "category": "troop",
    "level": 5,
    "maxLevel": 5
+  },
+  {
+   "at": "2026-12-28T20:45:46Z",
+   "key": "Wizard",
+   "name": "Wizard",
+   "category": "troop",
+   "level": 12,
+   "maxLevel": 15
+  },
+  {
+   "at": "2026-12-28T20:45:46Z",
+   "key": "Baby Dragon (BB)",
+   "name": "Baby Dragon",
+   "category": "builder",
+   "level": 16,
+   "maxLevel": 20
+  },
+  {
+   "at": "2026-12-28T20:45:46Z",
+   "key": "Royal Champion",
+   "name": "Royal Champion",
+   "category": "hero",
+   "level": 45,
+   "maxLevel": 60
+  },
+  {
+   "at": "2026-12-28T20:45:46Z",
+   "key": "Dragon Duke",
+   "name": "Dragon Duke",
+   "category": "hero",
+   "level": 15,
+   "maxLevel": 30
+  },
+  {
+   "at": "2026-12-28T20:45:46Z",
+   "key": "Lavaloon Puppet",
+   "name": "Lavaloon Puppet",
+   "category": "equipment",
+   "level": 15,
+   "maxLevel": 27,
+   "unlocked": true
   }
  ]
 }
