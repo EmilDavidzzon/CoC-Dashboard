@@ -112,6 +112,14 @@
    "category": "pet",
    "level": 8,
    "maxLevel": 15
+  },
+  {
+   "at": "2026-12-28T01:39:41Z",
+   "key": "Headhunter",
+   "name": "Headhunter",
+   "category": "troop",
+   "level": 5,
+   "maxLevel": 5
   }
  ]
 }
