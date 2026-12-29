@@ -1,28 +1,28 @@
 {
- "headline": "Get Minion Prince upgrading today, he is your furthest-behind hero at 61 of 100.",
- "note": "Nice week: Poison Lizard hit 9, equipment jumped and Dragon Duke and Royal Champion both leveled yesterday. Check those two hero slots in case one needs a new upgrade. Dark Elixir is stretched across heroes, pets and lab, so lean on Elixir upgrades in the Lab.",
+ "headline": "Keep all heroes upgrading, and Minion Prince at 61/100 is your most rushed one, so start him next.",
+ "note": "Good week: King hit 85, Royal Champion 45, Dragon Duke 15, and Poison Lizard reached 9. Equipment is moving fast, so spend ore on worn pieces. Heroes and pets all pull from Dark Elixir, so go for the cheap, short upgrades first.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Minion Prince to 62",
-   "why": "Lowest hero relative to cap, only 5 days and 155k DE"
+   "item": "Minion Prince to level 62",
+   "why": "Furthest behind hero, only 155k Dark Elixir for 5 days"
   },
   {
    "where": "Lab",
-   "item": "Wall Breaker to 10",
-   "why": "Rushed troop, 4 days, Elixir only, saves Dark Elixir"
+   "item": "Wall Breaker to level 10",
+   "why": "Cheap 5M Elixir, 4 days, and it is well below max"
   },
   {
    "where": "Pet House",
-   "item": "Mighty Yak to 2",
-   "why": "Level 1 of 15, only 1 day and 40k DE"
+   "item": "Mighty Yak to level 3",
+   "why": "Yak just hit 2, and 1.5 days for 50k is a quick win"
   },
   {
    "where": "Blacksmith",
-   "item": "Blizzard Axe to 24",
-   "why": "Furthest behind of worn gear; Spiky Ball 25 if ore is short"
+   "item": "Blizzard Axe to level 24",
+   "why": "Worn by King and 10 levels short of max, instant"
   }
  ],
- "at": "2026-12-29T03:38:13Z",
+ "at": "2026-12-29T20:26:16Z",
  "model": "claude-sonnet-5-5"
 }

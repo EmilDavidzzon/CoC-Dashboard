@@ -634,7 +634,7 @@
    "name": "Mighty Yak",
    "category": "pet",
    "village": "home",
-   "level": 1,
+   "level": 2,
    "maxLevel": 15,
    "equippedOn": "",
    "key": "Mighty Yak"
@@ -1192,7 +1192,7 @@
    "name": "Healing Tome",
    "category": "equipment",
    "village": "home",
-   "level": 13,
+   "level": 14,
    "maxLevel": 18,
    "equippedOn": "",
    "key": "Healing Tome"

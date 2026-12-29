@@ -169,6 +169,22 @@
    "category": "pet",
    "level": 9,
    "maxLevel": 15
+  },
+  {
+   "at": "2026-12-29T20:26:08Z",
+   "key": "Mighty Yak",
+   "name": "Mighty Yak",
+   "category": "pet",
+   "level": 2,
+   "maxLevel": 15
+  },
+  {
+   "at": "2026-12-29T20:26:08Z",
+   "key": "Healing Tome",
+   "name": "Healing Tome",
+   "category": "equipment",
+   "level": 14,
+   "maxLevel": 18
   }
  ]
 }
