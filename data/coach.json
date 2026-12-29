@@ -1,28 +1,28 @@
 {
- "headline": "Keep the heroes rolling: Royal Champion and Dragon Duke just finished, so start the Minion Prince and Archer Queen next.",
- "note": "Nice day on 28 December with Royal Champion 45, Dragon Duke 15 and Wizard 12 all landing together. Minion Prince at 61/100 is your most rushed hero, so get him moving. Barbarian King at 85 is next in line once a builder frees up, and Blizzard Axe is the worn piece furthest behind.",
+ "headline": "Get Minion Prince upgrading today, he is your furthest-behind hero at 61 of 100.",
+ "note": "Nice week: Poison Lizard hit 9, equipment jumped and Dragon Duke and Royal Champion both leveled yesterday. Check those two hero slots in case one needs a new upgrade. Dark Elixir is stretched across heroes, pets and lab, so lean on Elixir upgrades in the Lab.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Minion Prince to level 62",
-   "why": "Furthest behind at 61/100, and only 5 days"
-  },
-  {
-   "where": "Hero Hall",
-   "item": "Archer Queen to level 84",
-   "why": "Core war hero, 5 days for 195k Dark Elixir"
+   "item": "Minion Prince to 62",
+   "why": "Lowest hero relative to cap, only 5 days and 155k DE"
   },
   {
    "where": "Lab",
-   "item": "Siege Barracks to level 3",
-   "why": "Only 2/6 and just 4 days, cheap progress"
+   "item": "Wall Breaker to 10",
+   "why": "Rushed troop, 4 days, Elixir only, saves Dark Elixir"
+  },
+  {
+   "where": "Pet House",
+   "item": "Mighty Yak to 2",
+   "why": "Level 1 of 15, only 1 day and 40k DE"
   },
   {
    "where": "Blacksmith",
-   "item": "Blizzard Axe to level 24",
-   "why": "Worn by King and 23/33, the biggest gap"
+   "item": "Blizzard Axe to 24",
+   "why": "Furthest behind of worn gear; Spiky Ball 25 if ore is short"
   }
  ],
- "at": "2026-12-28T20:45:52Z",
+ "at": "2026-12-29T03:38:13Z",
  "model": "claude-sonnet-5-5"
 }

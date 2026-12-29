@@ -161,6 +161,14 @@
    "level": 15,
    "maxLevel": 27,
    "unlocked": true
+  },
+  {
+   "at": "2026-12-29T03:38:07Z",
+   "key": "Poison Lizard",
+   "name": "Poison Lizard",
+   "category": "pet",
+   "level": 9,
+   "maxLevel": 15
   }
  ]
 }
