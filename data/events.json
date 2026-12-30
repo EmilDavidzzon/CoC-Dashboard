@@ -194,6 +194,14 @@
    "level": 1,
    "maxLevel": 3,
    "unlocked": true
+  },
+  {
+   "at": "2026-12-30T22:45:01Z",
+   "key": "Battle Copter (BB)",
+   "name": "Battle Copter",
+   "category": "builder",
+   "level": 26,
+   "maxLevel": 35
   }
  ]
 }
