@@ -185,6 +185,15 @@
    "category": "equipment",
    "level": 14,
    "maxLevel": 18
+  },
+  {
+   "at": "2026-12-30T01:33:43Z",
+   "key": "Wall Breaker Squad",
+   "name": "Wall Breaker Squad",
+   "category": "troop",
+   "level": 1,
+   "maxLevel": 3,
+   "unlocked": true
   }
  ]
 }

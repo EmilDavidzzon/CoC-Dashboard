@@ -622,6 +622,15 @@
    "key": "Giant Wizard Squad"
   },
   {
+   "name": "Wall Breaker Squad",
+   "category": "troop",
+   "village": "home",
+   "level": 1,
+   "maxLevel": 3,
+   "equippedOn": "",
+   "key": "Wall Breaker Squad"
+  },
+  {
    "name": "L.A.S.S.I",
    "category": "pet",
    "village": "home",

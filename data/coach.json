@@ -1,28 +1,28 @@
 {
- "headline": "Keep all heroes upgrading, and Minion Prince at 61/100 is your most rushed one, so start him next.",
- "note": "Good week: King hit 85, Royal Champion 45, Dragon Duke 15, and Poison Lizard reached 9. Equipment is moving fast, so spend ore on worn pieces. Heroes and pets all pull from Dark Elixir, so go for the cheap, short upgrades first.",
+ "headline": "Get Archer Queen to 84 now, she is the one hero you haven't touched this week.",
+ "note": "Nice week: King 85, Royal Champion 45, Dragon Duke 15 and the Blizzard Axe jump all landed. Keep the heroes rolling and fill the Pet House with cheap, fast upgrades, since Mighty Yak at 2/15 is far behind. Equipment pace is strong, so keep spending ore on gear that is actually worn.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Minion Prince to level 62",
-   "why": "Furthest behind hero, only 155k Dark Elixir for 5 days"
+   "item": "Archer Queen to level 84",
+   "why": "195k DE, 5 days, and she hasn't leveled this week."
   },
   {
    "where": "Lab",
-   "item": "Wall Breaker to level 10",
-   "why": "Cheap 5M Elixir, 4 days, and it is well below max"
+   "item": "P.E.K.K.A to level 10",
+   "why": "Core war troop, 9/14, 5 days for 7.5M elixir."
   },
   {
    "where": "Pet House",
    "item": "Mighty Yak to level 3",
-   "why": "Yak just hit 2, and 1.5 days for 50k is a quick win"
+   "why": "Only 1.5 days and 50k DE, very rushed pet."
   },
   {
    "where": "Blacksmith",
-   "item": "Blizzard Axe to level 24",
-   "why": "Worn by King and 10 levels short of max, instant"
+   "item": "Spiky Ball to level 25",
+   "why": "Worn by King, 3400 shiny ore only, instant."
   }
  ],
- "at": "2026-12-29T20:26:16Z",
+ "at": "2026-12-30T01:33:47Z",
  "model": "claude-sonnet-5-5"
 }
