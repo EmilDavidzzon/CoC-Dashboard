@@ -841,7 +841,7 @@
    "name": "Invisibility Spell",
    "category": "spell",
    "village": "home",
-   "level": 3,
+   "level": 4,
    "maxLevel": 4,
    "equippedOn": "",
    "key": "Invisibility Spell"

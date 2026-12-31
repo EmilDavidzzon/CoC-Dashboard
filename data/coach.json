@@ -1,28 +1,28 @@
 {
- "headline": "Put Minion Prince on level 62 first, since he is your furthest-behind hero at 61 of 100.",
- "note": "Nice week: Royal Champion, Dragon Duke and Wizard all moved, and the Wall Breaker Squad is unlocked. Dark Elixir is your tightest resource with heroes, pets and lab all pulling on it, so go for the cheap, short upgrades first. If you have spare shiny ore after the Blizzard Axe, Spiky Ball, Meteor Staff, Rocket Backpack and Revenge Deck each cost only 3400 shiny.",
+ "headline": "Keep Archer Queen upgrading and spend Elixir in the Lab so your Dark Elixir goes to heroes and pets.",
+ "note": "Equipment is moving fast with 19 levels in under two weeks, but heroes only gained 4 levels, so don't let them sit idle. Poison Lizard 9 and Mighty Yak 2 are done, so keep the cheap pet upgrades coming. If Dark Elixir gets tight, put Minion Prince 62 next after the Queen.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Minion Prince to 62",
-   "why": "Furthest below max, only 5 days for 155k Dark Elixir."
-  },
-  {
-   "where": "Blacksmith",
-   "item": "Blizzard Axe to 24",
-   "why": "Worn by King, and it is your lowest equipment at 23 of 33."
+   "item": "Archer Queen 84",
+   "why": "5 days for a core war hero, and she's well below max."
   },
   {
    "where": "Pet House",
-   "item": "Mighty Yak to 3",
-   "why": "Only 1.5 days and 50k Dark Elixir, and it sits at 2 of 15."
+   "item": "Mighty Yak 3",
+   "why": "Only 1.5 days and 50k DE, and it's your lowest pet."
   },
   {
    "where": "Lab",
-   "item": "Siege Barracks to 3",
-   "why": "Cheap 4 day upgrade, and it is far behind at 2 of 6."
+   "item": "Siege Barracks 3",
+   "why": "Just 5M Elixir for 4 days, and it's well behind at 2/6."
+  },
+  {
+   "where": "Blacksmith",
+   "item": "Spiky Ball 25",
+   "why": "Worn by the King and needs only shiny ore, no glowy or starry."
   }
  ],
- "at": "2026-12-30T22:45:05Z",
+ "at": "2026-12-31T20:11:01Z",
  "model": "claude-sonnet-5-5"
 }
