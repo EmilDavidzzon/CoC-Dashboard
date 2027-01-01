@@ -1,28 +1,28 @@
 {
- "headline": "Keep Archer Queen upgrading and spend Elixir in the Lab so your Dark Elixir goes to heroes and pets.",
- "note": "Equipment is moving fast with 19 levels in under two weeks, but heroes only gained 4 levels, so don't let them sit idle. Poison Lizard 9 and Mighty Yak 2 are done, so keep the cheap pet upgrades coming. If Dark Elixir gets tight, put Minion Prince 62 next after the Queen.",
+ "headline": "Heroes are your slowest area, so get Minion Prince and Archer Queen upgrading before anything else.",
+ "note": "Nice work finishing P.E.K.K.A 10 today and the Dragon Duke and Royal Champion levels earlier this week. Heroes only gained 4 levels while equipment gained 19, so put your Dark Elixir into heroes first, then pets and lab. Spend Elixir on the lab upgrades that take about 4 days.",
  "focus": [
   {
    "where": "Hero Hall",
-   "item": "Archer Queen 84",
-   "why": "5 days for a core war hero, and she's well below max."
+   "item": "Minion Prince to 62",
+   "why": "Furthest behind cap at 61/100 and only 5 days"
   },
   {
-   "where": "Pet House",
-   "item": "Mighty Yak 3",
-   "why": "Only 1.5 days and 50k DE, and it's your lowest pet."
+   "where": "Hero Hall",
+   "item": "Archer Queen to 84",
+   "why": "Keeps every hero busy, 5 days for a key war hero"
   },
   {
    "where": "Lab",
-   "item": "Siege Barracks 3",
-   "why": "Just 5M Elixir for 4 days, and it's well behind at 2/6."
+   "item": "Wall Breaker to 10",
+   "why": "4 days, Elixir only, no Dark Elixir needed"
   },
   {
-   "where": "Blacksmith",
-   "item": "Spiky Ball 25",
-   "why": "Worn by the King and needs only shiny ore, no glowy or starry."
+   "where": "Pet House",
+   "item": "Mighty Yak to 3",
+   "why": "Only 1.5 days and 50k Dark Elixir, very far from cap"
   }
  ],
- "at": "2026-12-31T20:11:01Z",
+ "at": "2027-01-01T18:07:27Z",
  "model": "claude-sonnet-5-5"
 }

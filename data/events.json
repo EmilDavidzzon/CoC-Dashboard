@@ -210,6 +210,30 @@
    "category": "spell",
    "level": 4,
    "maxLevel": 4
+  },
+  {
+   "at": "2027-01-01T18:07:24Z",
+   "key": "P.E.K.K.A",
+   "name": "P.E.K.K.A",
+   "category": "troop",
+   "level": 10,
+   "maxLevel": 14
+  },
+  {
+   "at": "2027-01-01T18:07:24Z",
+   "key": "Boxer Giant (BB)",
+   "name": "Boxer Giant",
+   "category": "builder",
+   "level": 16,
+   "maxLevel": 20
+  },
+  {
+   "at": "2027-01-01T18:07:24Z",
+   "key": "Dragon Rider",
+   "name": "Dragon Rider",
+   "category": "troop",
+   "level": 7,
+   "maxLevel": 7
   }
  ]
 }

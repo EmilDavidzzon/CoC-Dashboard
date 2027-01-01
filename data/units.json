@@ -85,7 +85,7 @@
    "name": "P.E.K.K.A",
    "category": "troop",
    "village": "home",
-   "level": 9,
+   "level": 10,
    "maxLevel": 14,
    "equippedOn": "",
    "key": "P.E.K.K.A"
@@ -238,7 +238,7 @@
    "name": "Boxer Giant",
    "category": "builder",
    "village": "builderBase",
-   "level": 15,
+   "level": 16,
    "maxLevel": 20,
    "equippedOn": "",
    "key": "Boxer Giant (BB)"
@@ -400,7 +400,7 @@
    "name": "Dragon Rider",
    "category": "troop",
    "village": "home",
-   "level": 6,
+   "level": 7,
    "maxLevel": 7,
    "equippedOn": "",
    "key": "Dragon Rider"
