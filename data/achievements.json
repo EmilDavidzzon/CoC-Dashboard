@@ -133,7 +133,7 @@
    "info": "Steal 1000000 Dark Elixir",
    "village": "home",
    "stars": 3,
-   "value": 33327649,
+   "value": 33328889,
    "target": 1000000
   },
   {
@@ -165,7 +165,7 @@
    "info": "Score 1000 Stars for your clan in Clan War battles",
    "village": "home",
    "stars": 2,
-   "value": 876,
+   "value": 878,
    "target": 1000
   },
   {
@@ -173,7 +173,7 @@
    "info": "Collect 100000000 Gold from the Clan Castle",
    "village": "home",
    "stars": 3,
-   "value": 747592997,
+   "value": 750179744,
    "target": 100000000
   },
   {
@@ -269,7 +269,7 @@
    "info": "Score 250 Stars for your clan in War League battles",
    "village": "home",
    "stars": 2,
-   "value": 189,
+   "value": 191,
    "target": 250
   },
   {
@@ -285,7 +285,7 @@
    "info": "Earn 50000 points in Season Challenges",
    "village": "home",
    "stars": 3,
-   "value": 81200,
+   "value": 81310,
    "target": 50000
   },
   {
